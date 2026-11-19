@@ -14,17 +14,18 @@ in
   config = lib.mkIf cfg.enable {
     core.display-server = "x11";
 
+    theme.palette.enable = true;
+
     programs = {
       desktop.sddm.enable = true;
+      launchers.rofi.enable = true;
       notifications.dunst.enable = true;
       tools.flameshot.enable = true;
       wm-x11.arandr.enable = true;
       wm-x11.betterlockscreen.enable = true;
       wm-x11.feh.enable = true;
       wm-x11.picom.enable = true;
-      wm-x11.pywal.enable = true;
       wm-x11.qtile.enable = true;
-      wm-x11.rofi.enable = true;
       wm-x11.xclip.enable = true;
     };
   };

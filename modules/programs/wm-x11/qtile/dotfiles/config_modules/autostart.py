@@ -41,16 +41,5 @@ def autostart():
         else:
             subprocess.Popen(["feh", "--bg-fill", DEFAULT_WALLPAPER_PATH])
 
-        # Pywal
-        wal_process = subprocess.run(["wal", "-i", DEFAULT_WALLPAPER_PATH])
-
-        if wal_process.returncode == 0:
-            subprocess.run(["killall", "dunst"])
-            subprocess.run(["wal", "-R"])
-
-            # Notification Deamon
-            dunst_config_path = os.path.expanduser("~/.cache/wal/dunstrc")
-            subprocess.Popen(["dunst", "-conf", dunst_config_path])
-
     # Screensaver
     # subprocess.Popen(["xscreensaver", "-no-splash"])

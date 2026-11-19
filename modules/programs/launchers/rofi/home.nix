@@ -5,14 +5,14 @@
   ...
 }:
 let
-  cfg = config.programs.wm-x11.rofi;
+  cfg = config.programs.launchers.rofi;
 in
 {
   config = lib.mkIf (cfg.enable && pkgs.stdenv.isLinux) {
     assertions = [
       {
-        assertion = config.programs.wm-x11.pywal.enable;
-        message = "programs.wm-x11.rofi requires programs.wm-x11.pywal.enable.";
+        assertion = config.theme.palette.enable || config.theme.pywal.enable;
+        message = "programs.launchers.rofi requires theme.palette.enable or theme.pywal.enable.";
       }
     ];
 

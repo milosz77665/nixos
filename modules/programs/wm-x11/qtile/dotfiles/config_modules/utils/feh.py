@@ -29,18 +29,6 @@ def _change_wallpaper_background():
     else:
         subprocess.Popen(["swaybg", "-i", selected])
 
-    subprocess.run(
-        ["wal", "-i", selected],
-        env=os.environ.copy(),
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
-    )
-
-    subprocess.run(["qtile", "cmd-obj", "-o", "cmd", "-f", "reload_config"])
-    subprocess.run(["killall", "dunst"])
-    dunst_config_path = os.path.expanduser("~/.cache/wal/dunstrc")
-    subprocess.Popen(["dunst", "-conf", dunst_config_path])
-
 @lazy.function
 def change_wallpaper(qtile):
     threading.Thread(target=_change_wallpaper_background, daemon=True).start()

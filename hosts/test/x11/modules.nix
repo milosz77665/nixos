@@ -47,6 +47,7 @@
     gaming.steam.enable = true;
     gaming.wine.enable = true;
     graphics.gimp.enable = true;
+    launchers.rofi.enable = true;
     media.ffmpeg.enable = true;
     media.imv.enable = true;
     media.mpv.enable = true;
@@ -76,9 +77,7 @@
     wm-x11.feh.enable = true;
     wm-x11.high-dpi.enable = true;
     wm-x11.picom.enable = true;
-    wm-x11.pywal.enable = true;
     wm-x11.qtile.enable = true;
-    wm-x11.rofi.enable = true;
     wm-x11.xclip.enable = true;
   };
 
@@ -87,6 +86,10 @@
     fonts.enable = true;
     gtk.enable = true;
     icons.enable = true;
+    palette = {
+      enable = true;
+      variant = "blueberry-banana";
+    };
     wallpapers.enable = true;
   };
 }
