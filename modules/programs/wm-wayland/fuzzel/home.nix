@@ -6,6 +6,8 @@
 }:
 let
   cfg = config.programs.wm-wayland.fuzzel;
+  palette = config.theme.palette.palettes.${config.theme.palette.variant};
+  hex = color: "${lib.removePrefix "#" color}ff";
 in
 {
   config = lib.mkIf (cfg.enable && pkgs.stdenv.isLinux) {
@@ -40,13 +42,13 @@ in
           inner-pad = 10;
         };
         colors = {
-          background = "191328ff";
-          text = "ccccccff";
-          match = "f6eb61ff";
-          selection = "392a48ff";
-          selection-text = "ffffffff";
-          selection-match = "f6eb61ff";
-          border = "22a2c9ff";
+          background = hex palette.background;
+          text = hex palette.foreground;
+          match = hex palette.cursor;
+          selection = hex palette.color8;
+          selection-text = hex palette.color15;
+          selection-match = hex palette.cursor;
+          border = hex palette.color4;
         };
         border = {
           width = 2;

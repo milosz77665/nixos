@@ -51,7 +51,7 @@ GROUPS = [
 ]
 
 # Wallpaper
-DEFAULT_WALLPAPER_PATH = os.path.expanduser("~/wallpapers/mountains.jpg")
+DEFAULT_WALLPAPER_PATH = os.path.expanduser("~/.cache/wal/wallpaper")
 WALLPAPER_DIR = os.path.expanduser("~/wallpapers")
 
 # Variables retro
@@ -81,9 +81,10 @@ WINDOW_BORDER_FOCUS_COLOR = colors["color2"]
 WINDOW_BORDER_NORMAL_COLOR = special_colors["background"]
 BAR_BACKGROUND = special_colors["background"]
 BAR_FOREGROUND = special_colors["foreground"]
-BLUETOOTH_COLOR = "#0082FC"
+BLUETOOTH_COLOR = colors["color4"]
 PILL_COLOR = colors["color15"]
 PILL_LINE_COLOR = "#000"
+DIM_COLOR = colors["color8"]
 GROUPS_ACTIVE_COLOR = special_colors["foreground"]
 GROUPS_OCCUPIED_COLOR = special_colors["foreground"]
 GROUPS_EMPTY_COLOR = special_colors["foreground"]

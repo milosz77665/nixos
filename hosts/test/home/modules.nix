@@ -58,6 +58,10 @@
     fonts.enable = true;
     gtk.enable = true;
     icons.enable = true;
+    palette = {
+      enable = true;
+      variant = "blueberry-banana";
+    };
     wallpapers.enable = true;
   };
 }

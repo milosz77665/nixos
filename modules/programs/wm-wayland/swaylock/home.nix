@@ -6,6 +6,8 @@
 }:
 let
   cfg = config.programs.wm-wayland.swaylock;
+  palette = config.theme.palette.palettes.${config.theme.palette.variant};
+  hex = color: lib.removePrefix "#" color;
 in
 {
   config = lib.mkIf (cfg.enable && pkgs.stdenv.isLinux) {
@@ -18,18 +20,18 @@ in
         indicator-radius = 100;
         indicator-thickness = 7;
 
-        color = "191328";
-        ring-color = "392a48";
-        key-hl-color = "f6eb61";
-        text-color = "cccccc";
+        color = hex palette.background;
+        ring-color = hex palette.color8;
+        key-hl-color = hex palette.cursor;
+        text-color = hex palette.foreground;
 
         line-color = "00000000";
-        inside-color = "191328";
-        inside-clear-color = "191328";
-        ring-clear-color = "22a2c9";
+        inside-color = hex palette.background;
+        inside-clear-color = hex palette.background;
+        ring-clear-color = hex palette.color4;
 
-        inside-wrong-color = "191328";
-        ring-wrong-color = "ff0000";
+        inside-wrong-color = hex palette.background;
+        ring-wrong-color = hex palette.color1;
       };
     };
   };

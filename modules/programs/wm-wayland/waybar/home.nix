@@ -14,6 +14,10 @@ in
         assertion = config.core.display-server == "wayland";
         message = "programs.wm-wayland.waybar requires core.display-server = \"wayland\".";
       }
+      {
+        assertion = config.theme.palette.enable;
+        message = "programs.wm-wayland.waybar requires theme.palette.enable.";
+      }
     ];
 
     home.packages = with pkgs; [
@@ -27,9 +31,9 @@ in
       enable = true;
     };
 
-    xdg.configFile."waybar" = {
-      source = ./dotfiles;
-      recursive = true;
+    xdg.configFile = {
+      "waybar/config.jsonc".source = ./dotfiles/config.jsonc;
+      "waybar/style.css".source = ./dotfiles/style.css;
     };
   };
 }

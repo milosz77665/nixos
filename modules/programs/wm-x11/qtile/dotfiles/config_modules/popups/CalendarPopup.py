@@ -2,7 +2,7 @@ import calendar
 from datetime import datetime, date
 from qtile_extras.popup import PopupText, PopupAbsoluteLayout
 
-from ..variables import BAR_BACKGROUND, BAR_FOREGROUND, HIGH_DPI_MULTIPLIER
+from ..variables import BAR_BACKGROUND, BAR_FOREGROUND, DIM_COLOR, HIGH_DPI_MULTIPLIER
 
 EN_MONTHS = [
     "",
@@ -31,7 +31,7 @@ class CalendarPopup:
         self.qtile = None
 
         self.COLOR_FOREGROUND = BAR_FOREGROUND
-        self.COLOR_OTHER_MONTH = "#555555"
+        self.COLOR_OTHER_MONTH = DIM_COLOR
         self.HIGHLIGHT_COLOR = BAR_FOREGROUND
         self.COLOR_TODAY = BAR_FOREGROUND
         self.COLOR_BACKGROUND = BAR_BACKGROUND

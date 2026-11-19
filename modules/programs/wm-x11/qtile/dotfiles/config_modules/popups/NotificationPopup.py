@@ -1,5 +1,5 @@
 from qtile_extras.popup import PopupText, PopupAbsoluteLayout
-from ..variables import BAR_BACKGROUND, BAR_FOREGROUND, HIGH_DPI_MULTIPLIER
+from ..variables import BAR_BACKGROUND, BAR_FOREGROUND, DIM_COLOR, HIGH_DPI_MULTIPLIER
 from ..services.NotificationService import notification_service
 
 
@@ -12,7 +12,7 @@ class NotificationPopup:
         self.COLOR_FOREGROUND = BAR_FOREGROUND
         self.HIGHLIGHT_COLOR = BAR_FOREGROUND
         self.COLOR_BACKGROUND = BAR_BACKGROUND
-        self.COLOR_DIM = "#888888"
+        self.COLOR_DIM = DIM_COLOR
 
     def _refresh_layout(self):
         focused_index = 0
