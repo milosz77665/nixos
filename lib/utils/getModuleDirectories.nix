@@ -24,7 +24,7 @@ let
         ]
       else
         walk relative path
-    ) (getDirectories directory);
+    ) (lib.filter (name: name != "dotfiles") (getDirectories directory));
 in
 if roots == null then
   walk [ ] basePath

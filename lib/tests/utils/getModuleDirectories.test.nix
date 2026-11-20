@@ -3,6 +3,7 @@ let
   baseModules = ../fixtures/mkImporter/modules;
   baseGrouped = ../fixtures/mkModulesImporter/grouped-programs;
   baseEmpty = ../fixtures/getDirectories/empty-folder;
+  baseDotfiles = ../fixtures/getModuleDirectories/with-dotfiles;
 in
 {
   "test utils.getModuleDirectories: should only return directories with default.nix" = {
@@ -94,5 +95,17 @@ in
     expr = localLib.utils.getModuleDirectories { basePath = baseEmpty; };
 
     expected = [ ];
+  };
+
+  "test utils.getModuleDirectories: should skip dotfiles directories" = {
+    expr = localLib.utils.getModuleDirectories { basePath = baseDotfiles; };
+
+    expected = [
+      {
+        path = baseDotfiles + "/widget";
+        relative = [ "widget" ];
+        name = "widget";
+      }
+    ];
   };
 }
