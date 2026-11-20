@@ -26,6 +26,7 @@ jobs:
         run: nix fmt -- --check
 
       - name: Ensure only test hosts are present
+        # Keep these lists in sync with hosts/test/default.nix.
         run: |
           test "$(nix eval --json .#nixosConfigurations --apply builtins.attrNames)" = '["testWayland","testX11"]'
           test "$(nix eval --json .#homeConfigurations --apply builtins.attrNames)" = '["testHome","testMac"]'
@@ -37,6 +38,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        # Keep this list in sync with hosts/test/default.nix.
         host: [testWayland, testX11]
     steps:
       - name: Checkout repository
