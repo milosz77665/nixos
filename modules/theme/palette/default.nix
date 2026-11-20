@@ -86,26 +86,29 @@ let
     color14 = "#7fd0d0";
     color15 = "#f0f6ff";
   };
+
+  defaultPalettes = {
+    inherit
+      blueberry-banana
+      espresso
+      midnight
+      ;
+  };
 in
 {
   options.theme.palette = {
     enable = lib.mkEnableOption "a curated color palette for the desktop (launcher, bar, notifications, terminal and GTK accents)";
 
     variant = lib.mkOption {
-      type = lib.types.str;
+      # enum is fixed to the built-in defaults; overriding palettes is still guarded by the assertion in home.nix
+      type = lib.types.enum (builtins.attrNames defaultPalettes);
       default = "blueberry-banana";
       description = "Color palette used on this host. Must be one of the names from theme.palette.palettes.";
     };
 
     palettes = lib.mkOption {
       type = lib.types.attrsOf paletteType;
-      default = {
-        inherit
-          blueberry-banana
-          espresso
-          midnight
-          ;
-      };
+      default = defaultPalettes;
       description = "Curated color palettes (background, foreground, cursor and 16 ANSI colors) available for theme.palette.variant.";
     };
   };
