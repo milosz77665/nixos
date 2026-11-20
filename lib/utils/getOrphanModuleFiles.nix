@@ -22,16 +22,24 @@ let
   fileName = file: lib.last file;
   fileDirectory = file: lib.init file;
 
+  # Match path tokens instead of raw substrings so imports work with or without
+  # the .nix suffix and do not collide with longer file names.
+  isPathToken =
+    token: builtins.isString token && (lib.hasPrefix "." token || lib.hasPrefix "/" token);
+  pathStem = token: lib.removeSuffix ".nix" (lib.last (lib.splitString "/" token));
+  referencedStems =
+    content: map pathStem (builtins.filter isPathToken (builtins.split "[^A-Za-z0-9_./-]+" content));
+
   isReferenced =
     file:
     let
       directory = filePath (fileDirectory file);
-      name = fileName file;
+      stem = pathStem (fileName file);
     in
     lib.any (
       candidate:
       builtins.pathExists (directory + "/${candidate}")
-      && lib.hasInfix name (builtins.readFile (directory + "/${candidate}"))
+      && lib.elem stem (referencedStems (builtins.readFile (directory + "/${candidate}")))
     ) standardFiles;
 in
 builtins.filter (

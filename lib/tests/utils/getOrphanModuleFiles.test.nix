@@ -21,6 +21,11 @@ in
           "category"
           "stray.nix"
         ]
+        [
+          "programs"
+          "tricky"
+          "x.nix"
+        ]
       ];
     };
 }
