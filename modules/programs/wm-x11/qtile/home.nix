@@ -21,7 +21,7 @@ in
       brightnessctl
       iproute2
       psmisc
-      xorg.xinput
+      xinput
     ];
 
     xdg.configFile."qtile" = {
