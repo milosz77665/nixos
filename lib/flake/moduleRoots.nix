@@ -3,4 +3,5 @@
   "hardware"
   "theme"
   "desktop"
+  "profiles"
 ]

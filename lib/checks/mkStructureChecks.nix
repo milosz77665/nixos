@@ -7,6 +7,10 @@
 let
   modules = localLib.utils.getModuleDirectories { inherit basePath roots; };
 
+  # Composite modules (e.g. profiles) intentionally define options declared
+  # elsewhere, so unknown definitions must not abort the structure check.
+  permissiveFreeformType = import ./permissiveFreeformType.nix { inherit lib; };
+
   pathToString = path: lib.concatStringsSep "." path;
 
   checkModule =
@@ -14,7 +18,12 @@ let
     let
       declared =
         localLib.utils.getOptionPaths
-          (lib.evalModules { modules = [ (module.path + "/default.nix") ]; }).options;
+          (lib.evalModules {
+            modules = [
+              { config._module.freeformType = permissiveFreeformType; }
+              (module.path + "/default.nix")
+            ];
+          }).options;
 
       wrong = builtins.filter (
         path: lib.take (builtins.length module.relative) path != module.relative
