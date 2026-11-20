@@ -47,4 +47,21 @@ in
       ]
     ];
   };
+
+  "test utils.getFiles: should return an empty list for a nonexistent basePath" = {
+    expr = localLib.utils.getFiles {
+      basePath = ../fixtures/getFiles/does-not-exist;
+    };
+
+    expected = [ ];
+  };
+
+  "test utils.getFiles: should return an empty list for a nonexistent basePath with roots" = {
+    expr = localLib.utils.getFiles {
+      basePath = ../fixtures/getFiles/does-not-exist;
+      roots = [ "basic" ];
+    };
+
+    expected = [ ];
+  };
 }

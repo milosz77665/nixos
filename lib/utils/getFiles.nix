@@ -20,7 +20,9 @@ let
       ) (builtins.readDir directory)
     );
 in
-if roots == null then
+if !(builtins.pathExists basePath) then
+  [ ]
+else if roots == null then
   listFiles [ ] basePath
 else
   lib.concatMap (root: listFiles [ root ] (basePath + "/${root}")) roots
