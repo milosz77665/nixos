@@ -1,9 +1,4 @@
-{
-  config,
-  pkgs,
-  vars,
-  ...
-}:
+{ ... }:
 {
   imports = [
     ./hardware-configuration.nix
@@ -20,6 +15,4 @@
       configurationLimit = 10;
     };
   };
-
-  system.stateVersion = vars.systemStateVersion;
 }

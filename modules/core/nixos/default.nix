@@ -4,5 +4,6 @@
     ./networking.nix
     ./user.nix
     ./locale.nix
+    ./state-version.nix
   ];
 }
