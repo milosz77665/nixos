@@ -40,7 +40,6 @@ inputs.nix-on-droid.lib.nixOnDroidConfiguration {
     inherit localLib;
     inherit hostName;
     inherit pkgsUnstable;
-    isNixos = false;
   };
 
   modules = [
@@ -70,7 +69,6 @@ inputs.nix-on-droid.lib.nixOnDroidConfiguration {
           inherit localLib;
           inherit hostName;
           inherit pkgsUnstable;
-          isNixos = false;
         };
         config = {
           programs.home-manager.enable = true;

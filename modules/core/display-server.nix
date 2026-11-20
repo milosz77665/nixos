@@ -11,6 +11,9 @@
   };
 
   config = {
+    # Config-derived, so it is injected here instead of via builder specialArgs:
+    # this module is imported into both the system and home-manager trees, and
+    # system specialArgs do not cross the home-manager submodule boundary.
     _module.args = {
       isWayland = config.core.display-server == "wayland";
     };

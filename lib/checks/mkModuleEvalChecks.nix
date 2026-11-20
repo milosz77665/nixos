@@ -73,7 +73,6 @@ let
         specialArgs = {
           inherit pkgs pkgsUnstable;
           vars = moduleVars;
-          isNixos = kind == "system";
           isWayland = display == "wayland";
           hostName = if kind == "droid" then "testDroid" else "test";
         };
