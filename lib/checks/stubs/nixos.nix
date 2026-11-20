@@ -5,8 +5,12 @@ let
     type = lib.types.attrsOf lib.types.anything;
     default = { };
   };
+
+  permissiveFreeformType = import ../permissiveFreeformType.nix { inherit lib; };
 in
 {
+  config._module.freeformType = permissiveFreeformType;
+
   options = {
     assertions = lib.mkOption {
       type = lib.types.listOf lib.types.anything;
@@ -39,14 +43,6 @@ in
 
     hardware.bluetooth = anyAttrs;
     hardware.graphics = anyAttrs;
-
-    programs = lib.genAttrs [
-      "dconf"
-      "gdk-pixbuf"
-      "i3lock"
-      "steam"
-      "wireshark"
-    ] (_: anyAttrs);
   };
 
   config.system.stateVersion = "25.11";

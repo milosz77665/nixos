@@ -5,8 +5,12 @@ let
     type = lib.types.attrsOf lib.types.anything;
     default = { };
   };
+
+  permissiveFreeformType = import ../permissiveFreeformType.nix { inherit lib; };
 in
 {
+  config._module.freeformType = permissiveFreeformType;
+
   options = {
     home = lib.mkOption {
       type = lib.types.submodule {
@@ -64,32 +68,5 @@ in
     fonts.fontconfig = anyAttrs;
     xresources.properties = anyAttrs;
     terminal = anyAttrs;
-
-    programs = lib.genAttrs [
-      "alacritty"
-      "atuin"
-      "bash"
-      "brave"
-      "discord"
-      "direnv"
-      "feh"
-      "firefox"
-      "fuzzel"
-      "ghostty"
-      "git"
-      "go"
-      "google-chrome"
-      "lazygit"
-      "lutris"
-      "neovim"
-      "pywal"
-      "rofi"
-      "starship"
-      "swaylock"
-      "vscode"
-      "waybar"
-      "yazi"
-      "zellij"
-    ] (_: anyAttrs);
   };
 }
