@@ -16,6 +16,8 @@ let
     config.allowUnfree = true;
   };
 
+  lib = inputs.nixpkgs.lib;
+
   vars = import ./loadVars.nix { inherit hostName customVarsPath; };
 
   modulesPath =
@@ -34,6 +36,7 @@ inputs.home-manager.lib.homeManagerConfiguration {
 
   modules = [
     ../../modules/core/essentials.nix
+    ../../modules/core/c-toolchain.nix
     ../../modules/core/display-server.nix
     (localLib.importers.mkModulesImporter {
       target = "home";
@@ -53,6 +56,7 @@ inputs.home-manager.lib.homeManagerConfiguration {
     })
     modulesPath
     {
+      core.c-toolchain.enable = lib.mkDefault pkgs.stdenv.isLinux;
       programs.home-manager.enable = true;
       targets.genericLinux.enable = pkgs.stdenv.isLinux;
       home = {

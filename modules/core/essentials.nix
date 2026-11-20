@@ -18,10 +18,6 @@
     duf
     dust
 
-    gnumake
-    gcc
-    pkg-config
-
     p7zip
     zip
     gzip

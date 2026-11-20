@@ -12,6 +12,8 @@ let
     config.allowUnfree = true;
   };
 
+  lib = inputs.nixpkgs.lib;
+
   vars = import ./loadVars.nix {
     inherit hostName customVarsPath;
     requireSystemStateVersion = true;
@@ -71,6 +73,7 @@ inputs.nix-on-droid.lib.nixOnDroidConfiguration {
           inherit pkgsUnstable;
         };
         config = {
+          core.c-toolchain.enable = lib.mkDefault true;
           programs.home-manager.enable = true;
           home = {
             username = vars.user.name;
@@ -81,6 +84,7 @@ inputs.nix-on-droid.lib.nixOnDroidConfiguration {
           imports = [
             modulesPath
             ../../modules/core/essentials.nix
+            ../../modules/core/c-toolchain.nix
             ../../modules/core/display-server.nix
             (localLib.importers.mkModulesImporter {
               target = "home";

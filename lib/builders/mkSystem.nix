@@ -12,6 +12,8 @@ let
     config.allowUnfree = true;
   };
 
+  lib = inputs.nixpkgs.lib;
+
   vars = import ./loadVars.nix {
     inherit hostName customVarsPath;
     requireSystemStateVersion = true;
@@ -77,6 +79,7 @@ inputs.nixpkgs.lib.nixosSystem {
         users.${vars.user.name} =
           { pkgs, ... }:
           {
+            core.c-toolchain.enable = lib.mkDefault pkgs.stdenv.isLinux;
             programs.home-manager.enable = true;
             home = {
               username = vars.user.name;
@@ -87,6 +90,7 @@ inputs.nixpkgs.lib.nixosSystem {
             imports = [
               modulesPath
               ../../modules/core/essentials.nix
+              ../../modules/core/c-toolchain.nix
               ../../modules/core/display-server.nix
               (localLib.importers.mkModulesImporter {
                 target = "home";
