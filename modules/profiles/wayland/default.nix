@@ -12,8 +12,7 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    core.display-server = "wayland";
-
+    # core.display-server is derived from this profile in modules/core/display-server.nix.
     programs = {
       desktop.sddm.enable = true;
       notifications.dunst.enable = true;

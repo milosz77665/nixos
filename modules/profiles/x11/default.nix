@@ -12,8 +12,7 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    core.display-server = "x11";
-
+    # core.display-server is derived from this profile in modules/core/display-server.nix.
     theme.palette.enable = true;
 
     programs = {
