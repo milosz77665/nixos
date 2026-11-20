@@ -5,7 +5,8 @@
     "flakes"
   ];
 
-  # Project-wide policy: hosts that replace nixpkgs.config must use mkForce.
+  # Not mkDefault on purpose: hosts that override nixpkgs.config must use
+  # mkForce, so the global allowUnfree policy cannot be changed silently.
   nixpkgs.config.allowUnfree = true;
 
   nix.gc = lib.mkDefault {

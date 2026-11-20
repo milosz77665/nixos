@@ -100,7 +100,8 @@ in
     enable = lib.mkEnableOption "a curated color palette for the desktop (launcher, bar, notifications, terminal and GTK accents)";
 
     variant = lib.mkOption {
-      # enum is fixed to the built-in defaults; overriding palettes is still guarded by the assertion in home.nix
+      # Intentionally limited to the built-in names; custom palettes added via
+      # theme.palette.palettes cannot be selected as the variant.
       type = lib.types.enum (builtins.attrNames defaultPalettes);
       default = "blueberry-banana";
       description = "Color palette used on this host. Must be one of the names from theme.palette.palettes.";
