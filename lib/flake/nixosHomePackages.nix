@@ -1,5 +1,6 @@
 self: hostName:
 let
+  # Duplicate-package checks assume a single Home Manager user per NixOS host.
   users = builtins.attrNames self.nixosConfigurations.${hostName}.config.home-manager.users;
 in
 if users == [ ] then

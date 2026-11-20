@@ -41,6 +41,8 @@ inputs.nixpkgs.lib.nixosSystem {
 
   modules = [
     ../../modules/core/nixos
+    # Also imported in the Home Manager user module below: core.display-server
+    # must be visible in both trees (specialArgs do not cross that boundary).
     ../../modules/core/display-server.nix
     (localLib.importers.mkModulesImporter {
       target = "system";

@@ -1,6 +1,8 @@
 { target, basePath }:
 { lib, localLib, ... }@args:
 let
+  # Modules sit two levels deep (e.g. programs/<category>/<program>), so collect
+  # files from basePath itself and from each of its subdirectories.
   shallowPaths =
     (localLib.importers.mkImporter {
       targets = [

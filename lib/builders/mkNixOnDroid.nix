@@ -47,6 +47,8 @@ inputs.nix-on-droid.lib.nixOnDroidConfiguration {
   modules = [
     modulesPath
     nixOnDroidPath
+    # Also imported inside home-manager.config below for the same reason as in
+    # mkSystem: core.display-server must be visible in both trees.
     ../../modules/core/display-server.nix
     (localLib.importers.mkModulesImporter {
       target = "droid";
@@ -73,6 +75,7 @@ inputs.nix-on-droid.lib.nixOnDroidConfiguration {
           inherit pkgsUnstable;
         };
         config = {
+          # droid is always Linux, so no stdenv.isLinux check as in the other builders.
           core.c-toolchain.enable = lib.mkDefault true;
           programs.home-manager.enable = true;
           home = {
