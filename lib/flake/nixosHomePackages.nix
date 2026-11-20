@@ -1,5 +1,10 @@
 self: hostName:
 let
-  users = self.nixosConfigurations.${hostName}.config.home-manager.users;
+  users = builtins.attrNames self.nixosConfigurations.${hostName}.config.home-manager.users;
 in
-self.nixosConfigurations.${hostName}.config.home-manager.users.${builtins.head (builtins.attrNames users)}.home.packages
+if users == [ ] then
+  throw "nixosHomePackages: host ${hostName} has no home-manager users."
+else if builtins.length users != 1 then
+  throw "nixosHomePackages: host ${hostName} has ${toString (builtins.length users)} home-manager users; expected exactly one."
+else
+  self.nixosConfigurations.${hostName}.config.home-manager.users.${builtins.head users}.home.packages
