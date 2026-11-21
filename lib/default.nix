@@ -18,6 +18,8 @@ let
       getOrphanModuleFiles = import ./utils/getOrphanModuleFiles.nix { inherit lib; };
       checkVarsSchema = import ./utils/checkVarsSchema.nix { inherit lib; };
       getDuplicatePackages = import ./utils/getDuplicatePackages.nix { inherit lib; };
+      mkMutableFileActivation = import ./utils/mkMutableFileActivation.nix { inherit lib; };
+      mkPaletteFile = import ./utils/mkPaletteFile.nix { inherit lib; };
     };
     checks = {
       mkFlakeChecks = import ./checks/mkFlakeChecks.nix;
