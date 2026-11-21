@@ -2,6 +2,7 @@
   lib,
   pkgs,
   config,
+  localLib,
   ...
 }:
 let
@@ -12,34 +13,31 @@ let
   luminance = 0.2126 * (channel 1) + 0.7152 * (channel 3) + 0.0722 * (channel 5);
   colorScheme = if luminance < 0.5 then "dark" else "light";
 
-  accentCss = ''
-    @define-color accent_color ${palette.color4};
-    @define-color accent_bg_color ${palette.color4};
-    @define-color accent_fg_color ${palette.background};
-    @define-color destructive_color ${palette.color1};
-    @define-color destructive_bg_color ${palette.color1};
-    @define-color destructive_fg_color ${palette.background};
-    @define-color success_color ${palette.color2};
-    @define-color success_bg_color ${palette.color2};
-    @define-color success_fg_color ${palette.background};
-    @define-color warning_color ${palette.color3};
-    @define-color warning_bg_color ${palette.color3};
-    @define-color warning_fg_color ${palette.background};
+  template = ''
+    @define-color accent_color {color4};
+    @define-color accent_bg_color {color4};
+    @define-color accent_fg_color {background};
+    @define-color destructive_color {color1};
+    @define-color destructive_bg_color {color1};
+    @define-color destructive_fg_color {background};
+    @define-color success_color {color2};
+    @define-color success_bg_color {color2};
+    @define-color success_fg_color {background};
+    @define-color warning_color {color3};
+    @define-color warning_bg_color {color3};
+    @define-color warning_fg_color {background};
   '';
+
+  colorsPath = "${config.xdg.cacheHome}/wal/colors-gtk.css";
+  colors = localLib.utils.mkPaletteFile {
+    inherit pkgs palette template;
+    name = "colors-gtk.css";
+    target = colorsPath;
+  };
+  colorsImport = ''@import url("file://${colorsPath}");'';
 in
 {
   config = lib.mkIf (cfg.enable && pkgs.stdenv.isLinux) {
-    assertions = [
-      {
-        assertion = config.theme.fonts.enable;
-        message = "theme.gtk requires theme.fonts.enable.";
-      }
-      {
-        assertion = config.theme.icons.enable;
-        message = "theme.gtk requires theme.icons.enable.";
-      }
-    ];
-
     gtk = {
       enable = true;
 
@@ -61,8 +59,8 @@ in
         package = config.theme.fonts.monospace.package;
       };
 
-      gtk3.extraCss = accentCss;
-      gtk4.extraCss = accentCss;
+      gtk3.extraCss = colorsImport;
+      gtk4.extraCss = colorsImport;
     };
 
     dconf.settings = {
@@ -70,5 +68,13 @@ in
         color-scheme = if colorScheme == "dark" then "prefer-dark" else "prefer-light";
       };
     };
+
+    xdg.configFile = {
+      # Installed for pywal when it is used; it does not depend on the pywal
+      # module being enabled.
+      "wal/templates/colors-gtk.css".text = template;
+    };
+
+    home.activation.writeGtkPaletteColors = lib.mkIf config.theme.palette.enable colors.activation;
   };
 }

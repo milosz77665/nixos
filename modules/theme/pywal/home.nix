@@ -9,13 +9,9 @@ let
 in
 {
   config = lib.mkIf (cfg.enable && pkgs.stdenv.isLinux) {
-    assertions = [
-      {
-        assertion = !config.theme.palette.enable;
-        message = "theme.pywal and theme.palette both write ~/.cache/wal/colors.json; enable only one of them.";
-      }
-    ];
-
+    # Palette and pywal intentionally share pywal's cache paths. Whichever
+    # writer ran last wins: rebuild copies palette files, while running `wal`
+    # overwrites them with wallpaper-derived colors.
     programs.pywal.enable = true;
   };
 }

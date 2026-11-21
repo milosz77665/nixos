@@ -1,6 +1,8 @@
 {
   lib,
+  pkgs,
   config,
+  localLib,
   ...
 }:
 let
@@ -9,60 +11,29 @@ let
 
   colorNames = map (index: "color${toString index}") (lib.range 0 15);
 
-  colorsJson = builtins.toJSON {
+  template = builtins.toJSON {
     special = {
-      inherit (palette) background foreground cursor;
+      background = "{background}";
+      foreground = "{foreground}";
+      cursor = "{cursor}";
     };
-    colors = lib.genAttrs colorNames (name: palette.${name});
+    colors = lib.genAttrs colorNames (colorName: "{${colorName}}");
   };
 
-  rofiColors = ''
-    * {
-        background:                     ${palette.background};
-        foreground:                     ${palette.foreground};
-        normal-background:              ${palette.background};
-        normal-foreground:              ${palette.foreground};
-        alternate-normal-background:    ${palette.color8};
-        alternate-normal-foreground:    ${palette.foreground};
-        selected-normal-background:     ${palette.color4};
-        selected-normal-foreground:     ${palette.background};
-        active-background:              ${palette.color2};
-        active-foreground:              ${palette.background};
-        urgent-background:              ${palette.color1};
-        urgent-foreground:              ${palette.background};
-        selected-active-background:     ${palette.color6};
-        selected-active-foreground:     ${palette.foreground};
-        selected-urgent-background:     ${palette.color9};
-        selected-urgent-foreground:     ${palette.foreground};
-    }
-  '';
-
-  waybarColors = ''
-    :root {
-        --bg: ${palette.background};
-        --fg: ${palette.foreground};
-        --accent: ${palette.color4};
-        --urgent: ${palette.color1};
-        --ok: ${palette.color2};
-        --dim: ${palette.color8};
-        --cursor: ${palette.cursor};
-    ${lib.concatMapStringsSep "\n" (name: "    --${name}: ${palette.${name}};") colorNames}
-    }
-  '';
+  colorsPath = "${config.xdg.cacheHome}/wal/colors.json";
+  colors = localLib.utils.mkPaletteFile {
+    inherit pkgs palette template;
+    name = "palette-colors.json";
+    target = colorsPath;
+  };
 in
 {
   config = {
-    assertions = [
-      {
-        assertion = builtins.hasAttr cfg.variant cfg.palettes;
-        message = "theme.palette.variant \"${cfg.variant}\" is not defined in theme.palette.palettes.";
-      }
-    ];
-
-    home.file = lib.mkIf cfg.enable {
-      ".cache/wal/colors.json".text = colorsJson;
-      ".cache/wal/colors-rofi-dark.rasi".text = rofiColors;
-      ".config/waybar/colors.css".text = waybarColors;
-    };
+    # Written as a regular file instead of a Home Manager symlink so pywal can
+    # overwrite it at runtime. The next rebuild copies the palette back.
+    # nix-on-droid does not consume colors.json, so it is skipped there.
+    home.activation.writePaletteColorsJson = lib.mkIf (
+      cfg.enable && config.core.host.kind != "droid"
+    ) colors.activation;
   };
 }
