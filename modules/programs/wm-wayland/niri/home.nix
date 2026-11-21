@@ -11,8 +11,8 @@ in
   config = lib.mkIf (cfg.enable && pkgs.stdenv.isLinux) {
     assertions = [
       {
-        assertion = config.core.display-server == "wayland";
-        message = "programs.wm-wayland.niri requires core.display-server = \"wayland\".";
+        assertion = config.core.host.display == "wayland";
+        message = "programs.wm-wayland.niri requires core.host.display = \"wayland\".";
       }
     ];
 

@@ -12,7 +12,7 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    # core.display-server is derived from this profile in modules/core/display-server.nix.
+    # core.host.display is derived from this profile in modules/core/host.nix.
     programs = {
       desktop.sddm.enable = true;
       notifications.dunst.enable = true;

@@ -1,5 +1,5 @@
 {
-  core.display-server = "none";
+  core.host.display = "none";
   programs = {
     cli-tools.atuin.enable = true;
     cli-tools.lazydocker.enable = true;

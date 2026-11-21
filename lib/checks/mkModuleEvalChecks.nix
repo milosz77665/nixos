@@ -68,12 +68,11 @@ let
         ++ [
           (lib.setAttrByPath (module.relative ++ [ "enable" ]) true)
           (module.path + "/${kind}.nix")
-          { core.display-server = display; }
+          { core.host.display = display; }
         ];
         specialArgs = {
-          inherit pkgs pkgsUnstable;
+          inherit pkgs pkgsUnstable localLib;
           vars = moduleVars;
-          isWayland = display == "wayland";
           hostName = if kind == "droid" then "testDroid" else "test";
         };
       };

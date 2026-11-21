@@ -2,7 +2,6 @@
   lib,
   pkgs,
   vars,
-  isWayland,
   config,
   ...
 }:
@@ -22,12 +21,12 @@ in
           savePath = "${vars.homeDirectory}/Pictures/Screenshots";
           savePathFixed = true;
         }
-        // lib.optionalAttrs isWayland {
+        // lib.optionalAttrs config.core.host.isWayland {
           useGrimAdapter = true;
         };
       };
     };
 
-    home.packages = lib.mkIf isWayland [ pkgs.grim ];
+    home.packages = lib.mkIf config.core.host.isWayland [ pkgs.grim ];
   };
 }

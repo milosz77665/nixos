@@ -2,7 +2,6 @@
   lib,
   pkgs,
   config,
-  isWayland,
   ...
 }:
 let
@@ -16,7 +15,7 @@ in
 
     services.displayManager.sddm = {
       enable = true;
-      wayland.enable = isWayland;
+      wayland.enable = config.core.host.isWayland;
       theme = "sddm-astronaut-theme";
       package = pkgs.kdePackages.sddm;
       settings = {

@@ -41,9 +41,14 @@ inputs.nixpkgs.lib.nixosSystem {
 
   modules = [
     ../../modules/core/nixos
-    # Also imported in the Home Manager user module below: core.display-server
-    # must be visible in both trees (specialArgs do not cross that boundary).
-    ../../modules/core/display-server.nix
+    # Also imported in the Home Manager user module below: core.host and
+    # core.theme defaults must be visible in both trees (specialArgs do not
+    # cross that boundary).
+    ../../modules/core/host.nix
+    ../../modules/core/theme.nix
+    {
+      core.host.kind = "nixos";
+    }
     (localLib.importers.mkModulesImporter {
       target = "system";
       basePath = ../../modules/programs;
@@ -93,7 +98,11 @@ inputs.nixpkgs.lib.nixosSystem {
               modulesPath
               ../../modules/core/essentials.nix
               ../../modules/core/c-toolchain.nix
-              ../../modules/core/display-server.nix
+              ../../modules/core/host.nix
+              ../../modules/core/theme.nix
+              {
+                core.host.kind = "nixos";
+              }
               (localLib.importers.mkModulesImporter {
                 target = "home";
                 basePath = ../../modules/programs;

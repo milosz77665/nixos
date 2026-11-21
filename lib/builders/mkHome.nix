@@ -37,7 +37,11 @@ inputs.home-manager.lib.homeManagerConfiguration {
   modules = [
     ../../modules/core/essentials.nix
     ../../modules/core/c-toolchain.nix
-    ../../modules/core/display-server.nix
+    ../../modules/core/host.nix
+    ../../modules/core/theme.nix
+    {
+      core.host.kind = "home";
+    }
     (localLib.importers.mkModulesImporter {
       target = "home";
       basePath = ../../modules/programs;

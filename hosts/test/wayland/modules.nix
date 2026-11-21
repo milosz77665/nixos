@@ -8,7 +8,7 @@
     storage.ntfs.enable = true;
   };
 
-  core.display-server = "wayland";
+  core.host.display = "wayland";
   desktop.xdg.enable = true;
   programs = {
     audio.pavucontrol.enable = true;

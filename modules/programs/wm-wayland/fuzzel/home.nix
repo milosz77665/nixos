@@ -2,27 +2,42 @@
   lib,
   pkgs,
   config,
+  localLib,
   ...
 }:
 let
   cfg = config.programs.wm-wayland.fuzzel;
   palette = config.theme.palette.palettes.${config.theme.palette.variant};
   hex = color: "${lib.removePrefix "#" color}ff";
+  fuzzelPalette = lib.mapAttrs (_: hex) palette;
+
+  colorsPath = "${config.xdg.cacheHome}/wal/colors-fuzzel.ini";
+  colors = localLib.utils.mkPaletteFile {
+    inherit pkgs;
+    palette = fuzzelPalette;
+    name = "fuzzel-colors.ini";
+    target = colorsPath;
+    template = ''
+      [colors]
+      background={background}
+      prompt={foreground}
+      text={foreground}
+      placeholder={foreground}
+      input={foreground}
+      match={cursor}
+      selection={color8}
+      selection-text={color15}
+      selection-match={cursor}
+      border={color4}
+    '';
+  };
 in
 {
   config = lib.mkIf (cfg.enable && pkgs.stdenv.isLinux) {
     assertions = [
       {
-        assertion = config.core.display-server == "wayland";
-        message = "programs.wm-wayland.fuzzel requires core.display-server = \"wayland\".";
-      }
-      {
-        assertion = config.theme.fonts.enable;
-        message = "programs.wm-wayland.fuzzel requires theme.fonts.enable.";
-      }
-      {
-        assertion = config.theme.icons.enable;
-        message = "programs.wm-wayland.fuzzel requires theme.icons.enable.";
+        assertion = config.core.host.display == "wayland";
+        message = "programs.wm-wayland.fuzzel requires core.host.display = \"wayland\".";
       }
     ];
 
@@ -40,15 +55,7 @@ in
           horizontal-pad = 20;
           vertical-pad = 20;
           inner-pad = 10;
-        };
-        colors = {
-          background = hex palette.background;
-          text = hex palette.foreground;
-          match = hex palette.cursor;
-          selection = hex palette.color8;
-          selection-text = hex palette.color15;
-          selection-match = hex palette.cursor;
-          border = hex palette.color4;
+          include = colorsPath;
         };
         border = {
           width = 2;
@@ -56,5 +63,8 @@ in
         };
       };
     };
+
+    # Shared with pywal so the last writer wins.
+    home.activation.writeFuzzelPaletteColors = lib.mkIf config.theme.palette.enable colors.activation;
   };
 }

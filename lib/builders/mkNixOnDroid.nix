@@ -48,8 +48,12 @@ inputs.nix-on-droid.lib.nixOnDroidConfiguration {
     modulesPath
     nixOnDroidPath
     # Also imported inside home-manager.config below for the same reason as in
-    # mkSystem: core.display-server must be visible in both trees.
-    ../../modules/core/display-server.nix
+    # mkSystem: core.host and core.theme defaults must be visible in both trees.
+    ../../modules/core/host.nix
+    ../../modules/core/theme.nix
+    {
+      core.host.kind = "droid";
+    }
     (localLib.importers.mkModulesImporter {
       target = "droid";
       basePath = ../../modules/programs;
@@ -88,7 +92,11 @@ inputs.nix-on-droid.lib.nixOnDroidConfiguration {
             modulesPath
             ../../modules/core/essentials.nix
             ../../modules/core/c-toolchain.nix
-            ../../modules/core/display-server.nix
+            ../../modules/core/host.nix
+            ../../modules/core/theme.nix
+            {
+              core.host.kind = "droid";
+            }
             (localLib.importers.mkModulesImporter {
               target = "home";
               basePath = ../../modules/programs;

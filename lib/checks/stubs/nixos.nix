@@ -1,5 +1,5 @@
 { lib }:
-{ ... }:
+{ config, ... }:
 let
   anyAttrs = lib.mkOption {
     type = lib.types.attrsOf lib.types.anything;
@@ -17,13 +17,27 @@ in
       default = [ ];
     };
 
-    core.display-server = lib.mkOption {
-      type = lib.types.enum [
-        "wayland"
-        "x11"
-        "none"
-      ];
-      default = "none";
+    core.host = {
+      kind = lib.mkOption {
+        type = lib.types.enum [
+          "nixos"
+          "home"
+          "droid"
+        ];
+        default = "nixos";
+      };
+      display = lib.mkOption {
+        type = lib.types.enum [
+          "wayland"
+          "x11"
+          "none"
+        ];
+        default = "none";
+      };
+      isWayland = lib.mkOption {
+        type = lib.types.bool;
+        default = config.core.host.display == "wayland";
+      };
     };
 
     environment.systemPackages = lib.mkOption {

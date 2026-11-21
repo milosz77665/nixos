@@ -8,7 +8,7 @@
     storage.ntfs.enable = true;
   };
 
-  core.display-server = "x11";
+  core.host.display = "x11";
   desktop.xdg.enable = true;
   programs = {
     audio.pavucontrol.enable = true;

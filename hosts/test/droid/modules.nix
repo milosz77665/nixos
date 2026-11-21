@@ -1,5 +1,5 @@
 {
-  core.display-server = "none";
+  core.host.display = "none";
   programs = {
     cli-tools.atuin.enable = true;
     cli-tools.lazygit.enable = true;
