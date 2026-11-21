@@ -13,10 +13,10 @@ in
 
   config = lib.mkIf cfg.enable {
     programs = {
-      gaming.heroic.enable = true;
-      gaming.lutris.enable = true;
-      gaming.steam.enable = true;
-      gaming.wine.enable = true;
+      gaming.heroic.enable = lib.mkDefault true;
+      gaming.lutris.enable = lib.mkDefault true;
+      gaming.steam.enable = lib.mkDefault true;
+      gaming.wine.enable = lib.mkDefault true;
     };
   };
 }

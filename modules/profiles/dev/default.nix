@@ -13,12 +13,12 @@ in
 
   config = lib.mkIf cfg.enable {
     programs = {
-      cli-tools.atuin.enable = true;
-      cli-tools.lazygit.enable = true;
-      cli-tools.yazi.enable = true;
-      dev.git.enable = true;
-      dev.neovim.enable = true;
-      shells.bash.enable = true;
+      cli-tools.atuin.enable = lib.mkDefault true;
+      cli-tools.lazygit.enable = lib.mkDefault true;
+      cli-tools.yazi.enable = lib.mkDefault true;
+      dev.git.enable = lib.mkDefault true;
+      dev.neovim.enable = lib.mkDefault true;
+      shells.bash.enable = lib.mkDefault true;
     };
   };
 }
