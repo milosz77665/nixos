@@ -31,26 +31,4 @@
       description = "Whether the host uses Wayland. Derived from core.host.display.";
     };
   };
-
-  config = {
-    # Derived from the enabled desktop profile instead of being assigned by each
-    # profile directly. Enabling both profiles would otherwise surface as an
-    # obscure merge conflict on this option; the assertion below reports the
-    # mistake with a clear message instead.
-    core.host.display = lib.mkDefault (
-      if config.profiles.wayland.enable then
-        "wayland"
-      else if config.profiles.x11.enable then
-        "x11"
-      else
-        "none"
-    );
-
-    assertions = [
-      {
-        assertion = !(config.profiles.wayland.enable && config.profiles.x11.enable);
-        message = "profiles.wayland and profiles.x11 are mutually exclusive; enable only one display environment.";
-      }
-    ];
-  };
 }

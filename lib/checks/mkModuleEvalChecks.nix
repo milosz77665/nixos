@@ -25,9 +25,9 @@ let
 
   displayFor =
     module:
-    if lib.hasInfix "wm-x11" module.name then
+    if lib.hasInfix "x11" module.name then
       "x11"
-    else if lib.hasInfix "wm-wayland" module.name then
+    else if lib.hasInfix "wayland" module.name then
       "wayland"
     else
       "none";

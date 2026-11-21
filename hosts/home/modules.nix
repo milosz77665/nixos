@@ -1,6 +1,6 @@
 { ... }:
 {
-  profiles.wayland.enable = true;
+  profiles.niri.enable = true;
 
   desktop.xdg.enable = true;
 

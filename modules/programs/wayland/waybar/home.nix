@@ -1,0 +1,59 @@
+{
+  lib,
+  pkgs,
+  config,
+  localLib,
+  ...
+}:
+let
+  cfg = config.programs.wayland.waybar;
+  palette = config.theme.palette.palettes.${config.theme.palette.variant};
+
+  colorNames = map (index: "color${toString index}") (lib.range 0 15);
+
+  colorsPath = "${config.xdg.cacheHome}/wal/colors.css";
+  colors = localLib.utils.mkPaletteFile {
+    inherit pkgs palette;
+    name = "waybar-colors.css";
+    target = colorsPath;
+    template = ''
+      :root {
+          --background: {background};
+          --foreground: {foreground};
+          --cursor: {cursor};
+      ${lib.concatMapStringsSep "\n" (colorName: "    --${colorName}: {${colorName}};") colorNames}
+      }
+    '';
+  };
+in
+{
+  config = lib.mkIf (cfg.enable && pkgs.stdenv.isLinux) {
+    assertions = [
+      {
+        assertion = config.core.host.display == "wayland";
+        message = "programs.wayland.waybar requires core.host.display = \"wayland\".";
+      }
+    ];
+
+    home.packages = with pkgs; [
+      blueman
+      networkmanagerapplet
+      pavucontrol
+      swaynotificationcenter
+    ];
+
+    programs.waybar = {
+      enable = true;
+    };
+
+    xdg.configFile = {
+      "waybar/config.jsonc".source = ./dotfiles/config.jsonc;
+      "waybar/style.css".source = ./dotfiles/style.css;
+      # Shared with pywal so the last writer wins. The target is mutable, while
+      # the symlink itself is stable across rebuilds.
+      "waybar/colors.css".source = config.lib.file.mkOutOfStoreSymlink colorsPath;
+    };
+
+    home.activation.writeWaybarPaletteColors = lib.mkIf config.theme.palette.enable colors.activation;
+  };
+}

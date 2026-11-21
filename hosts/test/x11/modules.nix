@@ -72,13 +72,13 @@
     terminals.ghostty.enable = true;
     tools.flameshot.enable = true;
     tools.qalculate.enable = true;
-    wm-x11.arandr.enable = true;
-    wm-x11.betterlockscreen.enable = true;
-    wm-x11.feh.enable = true;
-    wm-x11.high-dpi.enable = true;
-    wm-x11.picom.enable = true;
-    wm-x11.qtile.enable = true;
-    wm-x11.xclip.enable = true;
+    x11.arandr.enable = true;
+    x11.betterlockscreen.enable = true;
+    x11.feh.enable = true;
+    x11.high-dpi.enable = true;
+    x11.picom.enable = true;
+    x11.qtile.enable = true;
+    x11.xclip.enable = true;
   };
 
   theme = {

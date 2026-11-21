@@ -2,7 +2,7 @@
 {
   profiles = {
     dev.enable = true;
-    wayland.enable = true;
+    niri.enable = true;
   };
 
   hardware = {

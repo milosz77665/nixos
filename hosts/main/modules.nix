@@ -3,7 +3,7 @@
   profiles = {
     dev.enable = true;
     gaming.enable = true;
-    x11.enable = true;
+    qtile.enable = true;
   };
 
   hardware = {
@@ -57,7 +57,7 @@
     terminals.alacritty.enable = true;
     terminals.ghostty.enable = true;
     tools.qalculate.enable = true;
-    wm-x11.high-dpi.enable = true;
+    x11.high-dpi.enable = true;
   };
 
   theme = {

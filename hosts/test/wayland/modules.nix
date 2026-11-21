@@ -71,15 +71,15 @@
     terminals.ghostty.enable = true;
     tools.flameshot.enable = true;
     tools.qalculate.enable = true;
-    wm-wayland.fuzzel.enable = true;
-    wm-wayland.niri.enable = true;
-    wm-wayland.ozone-fix.enable = true;
-    wm-wayland.swaybg.enable = true;
-    wm-wayland.swaylock.enable = true;
-    wm-wayland.swaync.enable = true;
-    wm-wayland.waybar.enable = true;
-    wm-wayland.wdisplays.enable = true;
-    wm-wayland.wl-clipboard.enable = true;
+    wayland.fuzzel.enable = true;
+    wayland.niri.enable = true;
+    wayland.ozone-fix.enable = true;
+    wayland.swaybg.enable = true;
+    wayland.swaylock.enable = true;
+    wayland.swaync.enable = true;
+    wayland.waybar.enable = true;
+    wayland.wdisplays.enable = true;
+    wayland.wl-clipboard.enable = true;
   };
 
   theme = {
