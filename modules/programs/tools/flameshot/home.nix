@@ -1,7 +1,6 @@
 {
   lib,
   pkgs,
-  vars,
   config,
   ...
 }:
@@ -18,7 +17,7 @@ in
         General = {
           disabledTrayIcon = true;
           showStartupLaunchMessage = false;
-          savePath = "${vars.homeDirectory}/Pictures/Screenshots";
+          savePath = "${config.home.homeDirectory}/Pictures/Screenshots";
           savePathFixed = true;
         }
         // lib.optionalAttrs config.core.host.isWayland {
