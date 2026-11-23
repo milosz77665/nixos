@@ -30,7 +30,7 @@ let
   required = lib.unique (
     requiredPaths ++ lib.optional requireSystemStateVersion [ "systemStateVersion" ]
   );
-  validated = lib.unique (requiredPaths ++ [ [ "systemStateVersion" ] ]);
+  typeCheckedPaths = lib.unique (requiredPaths ++ [ [ "systemStateVersion" ] ]);
 
   missing = builtins.filter (path: get path == null) required;
 
@@ -40,7 +40,7 @@ let
       value = get path;
     in
     value != null && !(lib.isString value)
-  ) validated;
+  ) typeCheckedPaths;
 
   homeStateVersion = get [ "homeStateVersion" ];
   systemStateVersion = get [ "systemStateVersion" ];

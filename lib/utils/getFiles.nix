@@ -1,4 +1,5 @@
 { lib }:
+# Returns file paths as lists of segments relative to `basePath`.
 {
   basePath,
   roots ? null,

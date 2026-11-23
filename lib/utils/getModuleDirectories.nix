@@ -2,6 +2,8 @@
 let
   getDirectories = import ./getDirectories.nix { inherit lib; };
 in
+# Returns a list of `{ path; relative; name; }` attrsets, one per module
+# directory (a directory containing `default.nix`).
 {
   basePath,
   roots ? null,

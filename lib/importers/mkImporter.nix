@@ -1,3 +1,5 @@
+# Flat importer: reads `<target>.nix` files directly below `basePath` (one
+# level). Use `mkModulesImporter` for two-level `<category>/<module>` layouts.
 {
   targets,
   basePath,

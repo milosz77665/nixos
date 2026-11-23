@@ -1,8 +1,9 @@
 { target, basePath }:
 { lib, localLib, ... }@args:
 let
-  # Modules sit two levels deep (e.g. programs/<category>/<program>), so collect
-  # files from basePath itself and from each of its subdirectories.
+  # Two-level importer: collects files from `basePath` itself and from each
+  # subdirectory (e.g. `programs/<category>/<program>`). Compare `mkImporter`,
+  # which only reads the flat level.
   shallowPaths =
     (localLib.importers.mkImporter {
       targets = [
