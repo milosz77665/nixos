@@ -1,14 +1,13 @@
 { lib }:
 packages:
 let
-  derivations = builtins.filter (package: lib.isDerivation package) packages;
+  derivations = builtins.filter lib.isDerivation packages;
 
-  grouped = lib.groupBy (package: package.name or (lib.getName package)) derivations;
+  # Group by pname, otherwise different versions land in separate groups.
+  byPackage = lib.groupBy lib.getName derivations;
 
-  differentDerivations = lib.filterAttrs (
-    _: entries: builtins.length (lib.unique (builtins.map (package: package.drvPath) entries)) > 1
-  ) grouped;
+  drvPaths = entries: lib.unique (map (package: package.drvPath) entries);
+
+  conflicting = lib.filterAttrs (_: entries: builtins.length (drvPaths entries) > 1) byPackage;
 in
-builtins.mapAttrs (
-  _: entries: lib.unique (builtins.map (package: package.drvPath) entries)
-) differentDerivations
+lib.mapAttrs (_: drvPaths) conflicting
