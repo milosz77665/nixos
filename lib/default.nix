@@ -9,6 +9,7 @@ let
     importers = {
       mkImporter = import ./importers/mkImporter.nix;
       mkModulesImporter = import ./importers/mkModulesImporter.nix;
+      mkRootImports = import ./importers/mkRootImports.nix { inherit localLib; };
     };
     utils = {
       getDirectories = import ./utils/getDirectories.nix { inherit lib; };

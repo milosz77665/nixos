@@ -54,22 +54,13 @@ inputs.nix-on-droid.lib.nixOnDroidConfiguration {
     {
       core.host.kind = "droid";
     }
-    (localLib.importers.mkModulesImporter {
-      target = "droid";
-      basePath = ../../modules/programs;
-    })
-    (localLib.importers.mkModulesImporter {
-      target = "droid";
-      basePath = ../../modules/theme;
-    })
-    (localLib.importers.mkModulesImporter {
-      target = "droid";
-      basePath = ../../modules/desktop;
-    })
-    (localLib.importers.mkModulesImporter {
-      target = "droid";
-      basePath = ../../modules/profiles;
-    })
+  ]
+  ++ localLib.importers.mkRootImports {
+    modulesPath = ../../modules;
+    target = "droid";
+    roots = localLib.flake.moduleRoots.byTarget.droid;
+  }
+  ++ [
     {
       home-manager = {
         extraSpecialArgs = {
@@ -97,23 +88,12 @@ inputs.nix-on-droid.lib.nixOnDroidConfiguration {
             {
               core.host.kind = "droid";
             }
-            (localLib.importers.mkModulesImporter {
-              target = "home";
-              basePath = ../../modules/programs;
-            })
-            (localLib.importers.mkModulesImporter {
-              target = "home";
-              basePath = ../../modules/theme;
-            })
-            (localLib.importers.mkModulesImporter {
-              target = "home";
-              basePath = ../../modules/desktop;
-            })
-            (localLib.importers.mkModulesImporter {
-              target = "home";
-              basePath = ../../modules/profiles;
-            })
-          ];
+          ]
+          ++ localLib.importers.mkRootImports {
+            modulesPath = ../../modules;
+            target = "home";
+            roots = localLib.flake.moduleRoots.byTarget.home;
+          };
         };
       };
     }

@@ -49,26 +49,13 @@ inputs.nixpkgs.lib.nixosSystem {
     {
       core.host.kind = "nixos";
     }
-    (localLib.importers.mkModulesImporter {
-      target = "system";
-      basePath = ../../modules/programs;
-    })
-    (localLib.importers.mkModulesImporter {
-      target = "system";
-      basePath = ../../modules/hardware;
-    })
-    (localLib.importers.mkModulesImporter {
-      target = "system";
-      basePath = ../../modules/theme;
-    })
-    (localLib.importers.mkModulesImporter {
-      target = "system";
-      basePath = ../../modules/desktop;
-    })
-    (localLib.importers.mkModulesImporter {
-      target = "system";
-      basePath = ../../modules/profiles;
-    })
+  ]
+  ++ localLib.importers.mkRootImports {
+    modulesPath = ../../modules;
+    target = "system";
+    roots = localLib.flake.moduleRoots.byTarget.system;
+  }
+  ++ [
     modulesPath
     configurationPath
     inputs.home-manager.nixosModules.home-manager
@@ -103,27 +90,14 @@ inputs.nixpkgs.lib.nixosSystem {
               {
                 core.host.kind = "nixos";
               }
-              (localLib.importers.mkModulesImporter {
-                target = "home";
-                basePath = ../../modules/programs;
-              })
-              (localLib.importers.mkModulesImporter {
-                target = "home";
-                basePath = ../../modules/hardware;
-              })
-              (localLib.importers.mkModulesImporter {
-                target = "home";
-                basePath = ../../modules/theme;
-              })
-              (localLib.importers.mkModulesImporter {
-                target = "home";
-                basePath = ../../modules/desktop;
-              })
-              (localLib.importers.mkModulesImporter {
-                target = "home";
-                basePath = ../../modules/profiles;
-              })
-            ];
+            ]
+            ++ localLib.importers.mkRootImports {
+              modulesPath = ../../modules;
+              target = "home";
+              # The host module set is imported here too and may reference
+              # `hardware.*`, so this tree needs the same roots as the system.
+              roots = localLib.flake.moduleRoots.byTarget.system;
+            };
           };
       };
     }

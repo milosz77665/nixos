@@ -42,22 +42,13 @@ inputs.home-manager.lib.homeManagerConfiguration {
     {
       core.host.kind = "home";
     }
-    (localLib.importers.mkModulesImporter {
-      target = "home";
-      basePath = ../../modules/programs;
-    })
-    (localLib.importers.mkModulesImporter {
-      target = "home";
-      basePath = ../../modules/theme;
-    })
-    (localLib.importers.mkModulesImporter {
-      target = "home";
-      basePath = ../../modules/desktop;
-    })
-    (localLib.importers.mkModulesImporter {
-      target = "home";
-      basePath = ../../modules/profiles;
-    })
+  ]
+  ++ localLib.importers.mkRootImports {
+    modulesPath = ../../modules;
+    target = "home";
+    roots = localLib.flake.moduleRoots.byTarget.home;
+  }
+  ++ [
     modulesPath
     {
       core.c-toolchain.enable = lib.mkDefault pkgs.stdenv.isLinux;

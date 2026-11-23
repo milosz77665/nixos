@@ -6,7 +6,7 @@
 }:
 let
   pkgs = inputs.nixpkgs.legacyPackages.x86_64-linux;
-  roots = localLib.flake.moduleRoots;
+  roots = localLib.flake.moduleRoots.all;
   nixosHomePackages = localLib.flake.nixosHomePackages self;
 in
 {
