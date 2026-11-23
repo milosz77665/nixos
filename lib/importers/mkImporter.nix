@@ -4,7 +4,7 @@
 }:
 { lib, localLib, ... }:
 let
-  directories = localLib.utils.getDirectories basePath;
+  directories = localLib.utils.getDirectories { path = basePath; };
 
   collectFiles =
     directory:

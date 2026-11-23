@@ -12,7 +12,7 @@ let
       inherit basePath;
     } args).imports;
 
-  subDirectories = localLib.utils.getDirectories basePath;
+  subDirectories = localLib.utils.getDirectories { path = basePath; };
   deepPaths = lib.concatMap (
     subDirectory:
     (localLib.importers.mkImporter {
