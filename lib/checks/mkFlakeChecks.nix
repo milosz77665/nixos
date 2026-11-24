@@ -24,6 +24,18 @@ let
     inherit roots;
   };
 
+  moduleIsolationProblems =
+    localLib.checks.checkModuleIsolation
+      {
+        inherit lib localLib pkgs;
+        pkgsUnstable = inputs.nixpkgs-unstable.legacyPackages.x86_64-linux;
+        vars = import ../../hosts/test/vars.nix;
+      }
+      {
+        basePath = ../../modules;
+        inherit roots;
+      };
+
   # Turns a list of problems into a check that fails when it is non-empty.
   mkProblemCheck =
     name: problems:
@@ -31,7 +43,7 @@ let
       if problems == [ ] then
         "ok\n"
       else
-        throw "${name}:\n" + lib.concatMapStringsSep "\n" (problem: "  - ${problem}") problems
+        throw ("${name}:\n" + lib.concatMapStringsSep "\n" (problem: "  - ${problem}") problems)
     );
 in
 {
@@ -78,6 +90,7 @@ in
       module-has-default = mkProblemCheck "module-has-default" modulesMissingDefault;
       option-has-description = mkProblemCheck "option-has-description" optionDescriptionProblems;
       option-path-matches-directory = mkProblemCheck "option-path-matches-directory" optionPathProblems;
+      module-isolation = mkProblemCheck "module-isolation" moduleIsolationProblems;
       host-testWayland = self.nixosConfigurations.testWayland.config.system.build.toplevel;
       host-testX11 = self.nixosConfigurations.testX11.config.system.build.toplevel;
       host-testHome = self.homeConfigurations.testHome.activationPackage;
