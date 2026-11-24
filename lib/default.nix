@@ -27,6 +27,7 @@ let
       checkOptionHasDescription = import ./checks/checkOptionHasDescription.nix;
       checkOptionPathMatchesDirectory = import ./checks/checkOptionPathMatchesDirectory.nix;
       checkModuleIsolation = import ./checks/checkModuleIsolation.nix;
+      checkNoOrphanModuleFiles = import ./checks/checkNoOrphanModuleFiles.nix;
       mkFlakeChecks = import ./checks/mkFlakeChecks.nix;
       mkIsolationChecks = import ./checks/mkIsolationChecks.nix;
       mkStructureChecks = import ./checks/mkStructureChecks.nix;

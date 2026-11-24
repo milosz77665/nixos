@@ -24,6 +24,11 @@ let
     inherit roots;
   };
 
+  orphanModuleFiles = localLib.checks.checkNoOrphanModuleFiles { inherit lib localLib; } {
+    basePath = ../../modules;
+    inherit roots;
+  };
+
   moduleIsolationProblems =
     localLib.checks.checkModuleIsolation
       {
@@ -91,6 +96,7 @@ in
       option-has-description = mkProblemCheck "option-has-description" optionDescriptionProblems;
       option-path-matches-directory = mkProblemCheck "option-path-matches-directory" optionPathProblems;
       module-isolation = mkProblemCheck "module-isolation" moduleIsolationProblems;
+      no-orphan-module-files = mkProblemCheck "no-orphan-module-files" orphanModuleFiles;
       host-testWayland = self.nixosConfigurations.testWayland.config.system.build.toplevel;
       host-testX11 = self.nixosConfigurations.testX11.config.system.build.toplevel;
       host-testHome = self.homeConfigurations.testHome.activationPackage;
