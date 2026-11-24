@@ -14,6 +14,11 @@ let
     inherit roots;
   };
 
+  optionPathProblems = localLib.checks.checkOptionPathMatchesDirectory { inherit lib localLib; } {
+    basePath = ../../modules;
+    inherit roots;
+  };
+
   # Turns a list of problems into a check that fails when it is non-empty.
   mkProblemCheck =
     name: problems:
@@ -66,6 +71,7 @@ in
     } { inherit lib localLib; }
     // {
       module-has-default = mkProblemCheck "module-has-default" modulesMissingDefault;
+      option-path-matches-directory = mkProblemCheck "option-path-matches-directory" optionPathProblems;
       host-testWayland = self.nixosConfigurations.testWayland.config.system.build.toplevel;
       host-testX11 = self.nixosConfigurations.testX11.config.system.build.toplevel;
       host-testHome = self.homeConfigurations.testHome.activationPackage;

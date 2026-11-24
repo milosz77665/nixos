@@ -24,6 +24,7 @@ let
     };
     checks = {
       checkModuleHasDefault = import ./checks/checkModuleHasDefault.nix;
+      checkOptionPathMatchesDirectory = import ./checks/checkOptionPathMatchesDirectory.nix;
       mkFlakeChecks = import ./checks/mkFlakeChecks.nix;
       mkIsolationChecks = import ./checks/mkIsolationChecks.nix;
       mkStructureChecks = import ./checks/mkStructureChecks.nix;
