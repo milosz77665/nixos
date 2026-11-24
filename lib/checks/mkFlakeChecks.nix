@@ -8,6 +8,21 @@ let
   pkgs = inputs.nixpkgs.legacyPackages.x86_64-linux;
   roots = localLib.flake.moduleRoots.all;
   nixosHomePackages = localLib.flake.nixosHomePackages self;
+
+  modulesMissingDefault = localLib.checks.checkModuleHasDefault { inherit lib localLib; } {
+    basePath = ../../modules;
+    inherit roots;
+  };
+
+  # Turns a list of problems into a check that fails when it is non-empty.
+  mkProblemCheck =
+    name: problems:
+    pkgs.writeText name (
+      if problems == [ ] then
+        "ok\n"
+      else
+        throw "${name}:\n" + lib.concatMapStringsSep "\n" (problem: "  - ${problem}") problems
+    );
 in
 {
   x86_64-linux =
@@ -50,6 +65,7 @@ in
       };
     } { inherit lib localLib; }
     // {
+      module-has-default = mkProblemCheck "module-has-default" modulesMissingDefault;
       host-testWayland = self.nixosConfigurations.testWayland.config.system.build.toplevel;
       host-testX11 = self.nixosConfigurations.testX11.config.system.build.toplevel;
       host-testHome = self.homeConfigurations.testHome.activationPackage;

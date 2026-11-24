@@ -23,6 +23,7 @@ let
       mkPaletteFile = import ./utils/mkPaletteFile.nix { inherit lib; };
     };
     checks = {
+      checkModuleHasDefault = import ./checks/checkModuleHasDefault.nix;
       mkFlakeChecks = import ./checks/mkFlakeChecks.nix;
       mkIsolationChecks = import ./checks/mkIsolationChecks.nix;
       mkStructureChecks = import ./checks/mkStructureChecks.nix;
