@@ -14,6 +14,11 @@ let
     inherit roots;
   };
 
+  optionDescriptionProblems = localLib.checks.checkOptionHasDescription { inherit lib localLib; } {
+    basePath = ../../modules;
+    inherit roots;
+  };
+
   optionPathProblems = localLib.checks.checkOptionPathMatchesDirectory { inherit lib localLib; } {
     basePath = ../../modules;
     inherit roots;
@@ -71,6 +76,7 @@ in
     } { inherit lib localLib; }
     // {
       module-has-default = mkProblemCheck "module-has-default" modulesMissingDefault;
+      option-has-description = mkProblemCheck "option-has-description" optionDescriptionProblems;
       option-path-matches-directory = mkProblemCheck "option-path-matches-directory" optionPathProblems;
       host-testWayland = self.nixosConfigurations.testWayland.config.system.build.toplevel;
       host-testX11 = self.nixosConfigurations.testX11.config.system.build.toplevel;
