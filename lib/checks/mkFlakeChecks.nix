@@ -104,14 +104,15 @@ lib.warnIf (warningMessages != [ ]) ("check warnings:\n" + problemLines warningM
     } { inherit lib localLib; }
     // localLib.checks.mkDuplicatePackageChecks {
       inherit pkgs;
+      # System packages legitimately contain same-name packages (fuse/fuse3)
+      # and split outputs (glibc tools), so only Home Manager packages are
+      # comparable by name.
       hosts = {
         testWayland = {
           home = nixosHomePackages "testWayland";
-          system = self.nixosConfigurations.testWayland.config.environment.systemPackages;
         };
         testX11 = {
           home = nixosHomePackages "testX11";
-          system = self.nixosConfigurations.testX11.config.environment.systemPackages;
         };
         testHome = {
           home = self.homeConfigurations.testHome.config.home.packages;
