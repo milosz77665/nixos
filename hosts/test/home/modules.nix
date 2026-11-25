@@ -24,7 +24,6 @@
     dev.nodejs.enable = true;
     disk.baobab.enable = true;
     disk.gnome-disk-utility.enable = true;
-    disk.disk-utils.enable = true;
     file-managers.nautilus.enable = true;
     file-managers.nemo.enable = true;
     file-managers.thunar.enable = true;
