@@ -55,17 +55,44 @@ let
         inherit roots;
       };
 
+  hostEnablesActingModuleWarnings =
+    localLib.checks.checkHostEnablesActingModule { inherit lib localLib; }
+      {
+        basePath = ../../modules;
+        inherit roots;
+        configurationsForKind = {
+          nixos = self.nixosConfigurations;
+          home = self.homeConfigurations;
+          droid = self.nixOnDroidConfigurations;
+        };
+      };
+
+  warningChecks = {
+    host-enables-acting-module = hostEnablesActingModuleWarnings;
+  };
+
+  warningMessages = lib.concatLists (
+    lib.mapAttrsToList (
+      name: warnings: builtins.map (warning: "${name}: ${warning}") warnings
+    ) warningChecks
+  );
+
+  problemLines = lib.concatMapStringsSep "\n" (problem: "  - ${problem}");
+
   # Turns a list of problems into a check that fails when it is non-empty.
   mkProblemCheck =
     name: problems:
     pkgs.writeText name (
-      if problems == [ ] then
-        "ok\n"
-      else
-        throw ("${name}:\n" + lib.concatMapStringsSep "\n" (problem: "  - ${problem}") problems)
+      if problems == [ ] then "ok\n" else throw ("${name}:\n" + problemLines problems)
     );
+
+  # Warnings do not fail a check; they are traced during evaluation and
+  # recorded in the check output.
+  mkWarningCheck =
+    name: warnings:
+    pkgs.writeText name (if warnings == [ ] then "ok\n" else "warnings:\n" + problemLines warnings);
 in
-{
+lib.warnIf (warningMessages != [ ]) ("check warnings:\n" + problemLines warningMessages) {
   x86_64-linux =
     localLib.checks.mkIsolationChecks {
       basePath = ../../modules;
@@ -115,7 +142,8 @@ in
             self.nixOnDroidConfigurations.testDroid.config.home-manager.config.home.homeDirectory;
         }
       );
-    };
+    }
+    // lib.mapAttrs mkWarningCheck warningChecks;
 
   aarch64-darwin = {
     host-testMac = self.homeConfigurations.testMac.activationPackage;
