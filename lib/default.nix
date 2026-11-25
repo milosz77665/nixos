@@ -28,6 +28,7 @@ let
       checkOptionPathMatchesDirectory = import ./checks/checkOptionPathMatchesDirectory.nix;
       checkModuleIsolation = import ./checks/checkModuleIsolation.nix;
       checkModuleEvaluatesOnBase = import ./checks/checkModuleEvaluatesOnBase.nix;
+      checkModuleHasEffect = import ./checks/checkModuleHasEffect.nix;
       checkNoOrphanModuleFiles = import ./checks/checkNoOrphanModuleFiles.nix;
       mkFlakeChecks = import ./checks/mkFlakeChecks.nix;
       mkIsolationChecks = import ./checks/mkIsolationChecks.nix;
