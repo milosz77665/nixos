@@ -32,6 +32,7 @@ let
       checkHostEnablesActingModule = import ./checks/checkHostEnablesActingModule.nix;
       checkProfileEvaluates = import ./checks/checkProfileEvaluates.nix;
       checkNoOrphanModuleFiles = import ./checks/checkNoOrphanModuleFiles.nix;
+      checkAllConfigurationsEvaluate = import ./checks/checkAllConfigurationsEvaluate.nix;
       mkFlakeChecks = import ./checks/mkFlakeChecks.nix;
       mkIsolationChecks = import ./checks/mkIsolationChecks.nix;
       mkStructureChecks = import ./checks/mkStructureChecks.nix;

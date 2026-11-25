@@ -49,6 +49,14 @@ let
     droidVarsPath = ../../hosts/test/droid/vars.nix;
   };
 
+  allConfigurationProblems = localLib.checks.checkAllConfigurationsEvaluate { inherit lib; } {
+    inherit (self)
+      nixosConfigurations
+      homeConfigurations
+      nixOnDroidConfigurations
+      ;
+  };
+
   moduleIsolationProblems =
     localLib.checks.checkModuleIsolation
       {
@@ -140,20 +148,7 @@ lib.warnIf (warningMessages != [ ]) ("check warnings:\n" + problemLines warningM
       module-evaluates-on-base = mkProblemCheck "module-evaluates-on-base" moduleEvalProblems;
       module-has-effect = mkProblemCheck "module-has-effect" moduleEffectProblems;
       profile-evaluates = mkProblemCheck "profile-evaluates" profileEvalProblems;
-      host-testWayland = self.nixosConfigurations.testWayland.config.system.build.toplevel;
-      host-testX11 = self.nixosConfigurations.testX11.config.system.build.toplevel;
-      host-testHome = self.homeConfigurations.testHome.activationPackage;
-      eval-testDroid = pkgs.writeText "eval-testDroid" (
-        builtins.toJSON {
-          theme = builtins.attrNames self.nixOnDroidConfigurations.testDroid.config.home-manager.config.theme;
-          homeDirectory =
-            self.nixOnDroidConfigurations.testDroid.config.home-manager.config.home.homeDirectory;
-        }
-      );
+      all-configurations-evaluate = mkProblemCheck "all-configurations-evaluate" allConfigurationProblems;
     }
     // lib.mapAttrs mkWarningCheck warningChecks;
-
-  aarch64-darwin = {
-    host-testMac = self.homeConfigurations.testMac.activationPackage;
-  };
 }
