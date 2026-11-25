@@ -29,6 +29,13 @@ let
     inherit roots;
   };
 
+  moduleEvalProblems = localLib.checks.checkModuleEvaluatesOnBase { inherit lib localLib; } {
+    basePath = ../../modules;
+    inherit roots;
+    varsPath = ../../hosts/test/vars.nix;
+    droidVarsPath = ../../hosts/test/droid/vars.nix;
+  };
+
   moduleIsolationProblems =
     localLib.checks.checkModuleIsolation
       {
@@ -61,14 +68,6 @@ in
       basePath = ../../modules;
       inherit roots pkgs;
     } { inherit lib localLib; }
-    // localLib.checks.mkModuleEvalChecks {
-      basePath = ../../modules;
-      inherit roots;
-      inherit (inputs) nixpkgs nixpkgs-unstable;
-      varsPath = ../../hosts/test/vars.nix;
-      droidVarsPath = ../../hosts/test/droid/vars.nix;
-      checkPkgs = pkgs;
-    } { inherit lib localLib; }
     // localLib.checks.mkDuplicatePackageChecks {
       inherit pkgs;
       hosts = {
@@ -97,6 +96,7 @@ in
       option-path-matches-directory = mkProblemCheck "option-path-matches-directory" optionPathProblems;
       module-isolation = mkProblemCheck "module-isolation" moduleIsolationProblems;
       no-orphan-module-files = mkProblemCheck "no-orphan-module-files" orphanModuleFiles;
+      module-evaluates-on-base = mkProblemCheck "module-evaluates-on-base" moduleEvalProblems;
       host-testWayland = self.nixosConfigurations.testWayland.config.system.build.toplevel;
       host-testX11 = self.nixosConfigurations.testX11.config.system.build.toplevel;
       host-testHome = self.homeConfigurations.testHome.activationPackage;
