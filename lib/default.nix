@@ -30,6 +30,7 @@ let
       checkModuleEvaluatesOnBase = import ./checks/checkModuleEvaluatesOnBase.nix;
       checkModuleHasEffect = import ./checks/checkModuleHasEffect.nix;
       checkHostEnablesActingModule = import ./checks/checkHostEnablesActingModule.nix;
+      checkProfileEvaluates = import ./checks/checkProfileEvaluates.nix;
       checkNoOrphanModuleFiles = import ./checks/checkNoOrphanModuleFiles.nix;
       mkFlakeChecks = import ./checks/mkFlakeChecks.nix;
       mkIsolationChecks = import ./checks/mkIsolationChecks.nix;

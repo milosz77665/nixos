@@ -43,6 +43,12 @@ let
     droidVarsPath = ../../hosts/test/droid/vars.nix;
   };
 
+  profileEvalProblems = localLib.checks.checkProfileEvaluates { inherit lib localLib; } {
+    basePath = ../../modules/profiles;
+    varsPath = ../../hosts/test/vars.nix;
+    droidVarsPath = ../../hosts/test/droid/vars.nix;
+  };
+
   moduleIsolationProblems =
     localLib.checks.checkModuleIsolation
       {
@@ -133,6 +139,7 @@ lib.warnIf (warningMessages != [ ]) ("check warnings:\n" + problemLines warningM
       no-orphan-module-files = mkProblemCheck "no-orphan-module-files" orphanModuleFiles;
       module-evaluates-on-base = mkProblemCheck "module-evaluates-on-base" moduleEvalProblems;
       module-has-effect = mkProblemCheck "module-has-effect" moduleEffectProblems;
+      profile-evaluates = mkProblemCheck "profile-evaluates" profileEvalProblems;
       host-testWayland = self.nixosConfigurations.testWayland.config.system.build.toplevel;
       host-testX11 = self.nixosConfigurations.testX11.config.system.build.toplevel;
       host-testHome = self.homeConfigurations.testHome.activationPackage;

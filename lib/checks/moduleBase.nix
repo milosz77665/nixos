@@ -44,7 +44,7 @@ rec {
   buildConfiguration =
     {
       kind,
-      display,
+      display ? null,
       enable,
       module,
       varsPath,
@@ -54,9 +54,13 @@ rec {
       droidVars = import droidVarsPath;
       commonArgs = {
         hostName = "module-check";
-        customModulesPath = (lib.setAttrByPath (module.relative ++ [ "enable" ]) enable) // {
-          core.host.display = display;
-        };
+        # A null display leaves the choice to the module, which profiles need
+        # because they set `core.host.display` themselves.
+        customModulesPath =
+          (lib.setAttrByPath (module.relative ++ [ "enable" ]) enable)
+          // lib.optionalAttrs (display != null) {
+            core.host.display = display;
+          };
       };
     in
     if kind == "home" then
