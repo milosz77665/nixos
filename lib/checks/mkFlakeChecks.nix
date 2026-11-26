@@ -57,6 +57,35 @@ let
       ;
   };
 
+  varsSchemaProblems = localLib.checks.checkVarsSchema { inherit lib localLib; } {
+    basePath = ../..;
+    files = [
+      # The shared fixture feeds the NixOS test hosts; the droid fixture feeds
+      # the nix-on-droid test host.
+      {
+        path = "hosts/test/vars.nix";
+        requireSystemStateVersion = true;
+      }
+      {
+        path = "hosts/test/droid/vars.nix";
+        requireSystemStateVersion = true;
+      }
+      # Standalone Home Manager hosts do not set systemStateVersion.
+      {
+        path = "hosts/test/home/vars.nix";
+        requireSystemStateVersion = false;
+      }
+      {
+        path = "hosts/test/mac/vars.nix";
+        requireSystemStateVersion = false;
+      }
+      {
+        path = "hosts/vars.example.nix";
+        requireSystemStateVersion = false;
+      }
+    ];
+  };
+
   moduleIsolationProblems =
     localLib.checks.checkModuleIsolation
       {
@@ -149,6 +178,7 @@ lib.warnIf (warningMessages != [ ]) ("check warnings:\n" + problemLines warningM
       module-has-effect = mkProblemCheck "module-has-effect" moduleEffectProblems;
       profile-evaluates = mkProblemCheck "profile-evaluates" profileEvalProblems;
       all-configurations-evaluate = mkProblemCheck "all-configurations-evaluate" allConfigurationProblems;
+      vars-schema = mkProblemCheck "vars-schema" varsSchemaProblems;
     }
     // lib.mapAttrs mkWarningCheck warningChecks;
 }

@@ -33,6 +33,7 @@ let
       checkProfileEvaluates = import ./checks/checkProfileEvaluates.nix;
       checkNoOrphanModuleFiles = import ./checks/checkNoOrphanModuleFiles.nix;
       checkAllConfigurationsEvaluate = import ./checks/checkAllConfigurationsEvaluate.nix;
+      checkVarsSchema = import ./checks/checkVarsSchema.nix;
       mkFlakeChecks = import ./checks/mkFlakeChecks.nix;
       mkIsolationChecks = import ./checks/mkIsolationChecks.nix;
       mkStructureChecks = import ./checks/mkStructureChecks.nix;
