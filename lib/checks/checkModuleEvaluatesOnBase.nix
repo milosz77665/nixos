@@ -41,7 +41,20 @@ let
     builtins.deepSeq (sanitize definedValues) configuration.config.environment.path.drvPath;
 
   forceDerivation =
-    kind: display: module:
+    kind: module: configuration:
+    if kind == "home" then
+      builtins.seq configuration.activationPackage.drvPath true
+    else if kind == "system" then
+      builtins.seq configuration.config.system.build.toplevel.drvPath true
+    else
+      forceDroidModule module configuration;
+
+  failedAssertions =
+    configuration: builtins.filter (assertion: !assertion.assertion) configuration.config.assertions;
+
+  # Returns whether the display evaluated and, if so, its failed assertions.
+  checkDisplay =
+    kind: module: display:
     let
       configuration = moduleBase.buildConfiguration {
         inherit
@@ -53,24 +66,39 @@ let
           ;
         enable = true;
       };
+      result = builtins.tryEval (
+        builtins.seq (forceDerivation kind module configuration) (failedAssertions configuration)
+      );
     in
-    if kind == "home" then
-      builtins.seq configuration.activationPackage.drvPath true
-    else if kind == "system" then
-      builtins.seq configuration.config.system.build.toplevel.drvPath true
+    if result.success then
+      {
+        evaluated = true;
+        assertionFailures = result.value;
+      }
     else
-      forceDroidModule module configuration;
+      {
+        evaluated = false;
+        assertionFailures = [ ];
+      };
 
   checkTarget =
     kind: module:
     let
-      evaluated = builtins.map (
-        display: (builtins.tryEval (forceDerivation kind display module)).success
-      ) (candidateDisplays module);
+      describe = "${module.name} (${kind})";
+      outcomes = builtins.map (checkDisplay kind module) (candidateDisplays module);
+      succeeded = lib.any (outcome: outcome.evaluated && outcome.assertionFailures == [ ]) outcomes;
+      failing = lib.findFirst (
+        outcome: outcome.evaluated && outcome.assertionFailures != [ ]
+      ) null outcomes;
     in
-    lib.optional (!(lib.any (success: success) evaluated)) (
-      "${module.name} (${kind}): failed to evaluate on the project base"
-    );
+    if succeeded then
+      [ ]
+    else if failing != null then
+      builtins.map (
+        assertion: "${describe}: failed assertion: ${builtins.toString assertion.message}"
+      ) failing.assertionFailures
+    else
+      [ "${describe}: failed to evaluate on the project base" ];
 
   checkModule =
     module:
