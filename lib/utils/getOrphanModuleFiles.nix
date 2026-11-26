@@ -2,6 +2,8 @@
 let
   getFiles = import ./getFiles.nix { inherit lib; };
 in
+# Returns orphaned files as lists of path segments relative to `basePath`
+# (the same shape as `getFiles`).
 {
   basePath,
   roots,

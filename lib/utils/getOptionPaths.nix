@@ -1,4 +1,5 @@
 { lib }:
+# Returns option paths as lists of segments, skipping `_module`.
 options:
 let
   walk =
