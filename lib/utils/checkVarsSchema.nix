@@ -1,26 +1,10 @@
 { lib }:
+let
+  schemaPaths = import ./varsSchemaPaths.nix;
+in
 {
   vars,
-  requiredPaths ? [
-    [
-      "user"
-      "name"
-    ]
-    [
-      "user"
-      "fullName"
-    ]
-    [ "homeStateVersion" ]
-    [ "homeDirectory" ]
-    [
-      "git"
-      "username"
-    ]
-    [
-      "git"
-      "email"
-    ]
-  ],
+  requiredPaths ? schemaPaths.requiredPaths,
   requireSystemStateVersion ? false,
 }:
 let

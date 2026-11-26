@@ -57,33 +57,40 @@ let
       ;
   };
 
+  varsFiles = [
+    # The shared fixture feeds the NixOS test hosts; the droid fixture feeds
+    # the nix-on-droid test host.
+    {
+      path = "hosts/test/vars.nix";
+      requireSystemStateVersion = true;
+    }
+    {
+      path = "hosts/test/droid/vars.nix";
+      requireSystemStateVersion = true;
+    }
+    # Standalone Home Manager hosts do not set systemStateVersion.
+    {
+      path = "hosts/test/home/vars.nix";
+      requireSystemStateVersion = false;
+    }
+    {
+      path = "hosts/test/mac/vars.nix";
+      requireSystemStateVersion = false;
+    }
+    {
+      path = "hosts/vars.example.nix";
+      requireSystemStateVersion = false;
+    }
+  ];
+
   varsSchemaProblems = localLib.checks.checkVarsSchema { inherit lib localLib; } {
     basePath = ../..;
-    files = [
-      # The shared fixture feeds the NixOS test hosts; the droid fixture feeds
-      # the nix-on-droid test host.
-      {
-        path = "hosts/test/vars.nix";
-        requireSystemStateVersion = true;
-      }
-      {
-        path = "hosts/test/droid/vars.nix";
-        requireSystemStateVersion = true;
-      }
-      # Standalone Home Manager hosts do not set systemStateVersion.
-      {
-        path = "hosts/test/home/vars.nix";
-        requireSystemStateVersion = false;
-      }
-      {
-        path = "hosts/test/mac/vars.nix";
-        requireSystemStateVersion = false;
-      }
-      {
-        path = "hosts/vars.example.nix";
-        requireSystemStateVersion = false;
-      }
-    ];
+    files = varsFiles;
+  };
+
+  varsUnknownKeyWarnings = localLib.checks.checkVarsUnknownKeys { inherit lib localLib; } {
+    basePath = ../..;
+    paths = map (file: file.path) varsFiles;
   };
 
   moduleIsolationProblems =
@@ -112,6 +119,7 @@ let
 
   warningChecks = {
     host-enables-acting-module = hostEnablesActingModuleWarnings;
+    vars-unknown-keys = varsUnknownKeyWarnings;
   };
 
   warningMessages = lib.concatLists (

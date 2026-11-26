@@ -18,6 +18,8 @@ let
       getFiles = import ./utils/getFiles.nix { inherit lib; };
       getOrphanModuleFiles = import ./utils/getOrphanModuleFiles.nix { inherit lib; };
       checkVarsSchema = import ./utils/checkVarsSchema.nix { inherit lib; };
+      varsSchemaPaths = import ./utils/varsSchemaPaths.nix;
+      getUnknownVarsKeys = import ./utils/getUnknownVarsKeys.nix { inherit lib; };
       getDuplicatePackages = import ./utils/getDuplicatePackages.nix { inherit lib; };
       mkMutableFileActivation = import ./utils/mkMutableFileActivation.nix { inherit lib; };
       mkPaletteFile = import ./utils/mkPaletteFile.nix { inherit lib; };
@@ -34,6 +36,7 @@ let
       checkNoOrphanModuleFiles = import ./checks/checkNoOrphanModuleFiles.nix;
       checkAllConfigurationsEvaluate = import ./checks/checkAllConfigurationsEvaluate.nix;
       checkVarsSchema = import ./checks/checkVarsSchema.nix;
+      checkVarsUnknownKeys = import ./checks/checkVarsUnknownKeys.nix;
       mkFlakeChecks = import ./checks/mkFlakeChecks.nix;
       mkIsolationChecks = import ./checks/mkIsolationChecks.nix;
       mkStructureChecks = import ./checks/mkStructureChecks.nix;
