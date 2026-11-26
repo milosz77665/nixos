@@ -37,8 +37,8 @@ let
       checkAllConfigurationsEvaluate = import ./checks/checkAllConfigurationsEvaluate.nix;
       checkVarsSchema = import ./checks/checkVarsSchema.nix;
       checkVarsUnknownKeys = import ./checks/checkVarsUnknownKeys.nix;
+      checkNoDuplicatePackages = import ./checks/checkNoDuplicatePackages.nix;
       mkFlakeChecks = import ./checks/mkFlakeChecks.nix;
-      mkDuplicatePackageChecks = import ./checks/mkDuplicatePackageChecks.nix;
     };
     flake = {
       mkFormatter = import ./flake/mkFormatter.nix;

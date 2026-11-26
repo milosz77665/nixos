@@ -57,6 +57,29 @@ let
       ;
   };
 
+  duplicatePackageProblems = localLib.checks.checkNoDuplicatePackages { inherit lib localLib; } {
+    # System packages legitimately contain same-name packages (fuse/fuse3)
+    # and split outputs (glibc tools), so only Home Manager packages are
+    # comparable by name.
+    hosts = {
+      testWayland = {
+        home = nixosHomePackages "testWayland";
+      };
+      testX11 = {
+        home = nixosHomePackages "testX11";
+      };
+      testHome = {
+        home = self.homeConfigurations.testHome.config.home.packages;
+      };
+      testMac = {
+        home = self.homeConfigurations.testMac.config.home.packages;
+      };
+      testDroid = {
+        home = self.nixOnDroidConfigurations.testDroid.config.home-manager.config.home.packages;
+      };
+    };
+  };
+
   varsFiles = [
     # The shared fixture feeds the NixOS test hosts; the droid fixture feeds
     # the nix-on-droid test host.
@@ -144,41 +167,18 @@ let
     pkgs.writeText name (if warnings == [ ] then "ok\n" else "warnings:\n" + problemLines warnings);
 in
 lib.warnIf (warningMessages != [ ]) ("check warnings:\n" + problemLines warningMessages) {
-  x86_64-linux =
-    localLib.checks.mkDuplicatePackageChecks {
-      inherit pkgs;
-      # System packages legitimately contain same-name packages (fuse/fuse3)
-      # and split outputs (glibc tools), so only Home Manager packages are
-      # comparable by name.
-      hosts = {
-        testWayland = {
-          home = nixosHomePackages "testWayland";
-        };
-        testX11 = {
-          home = nixosHomePackages "testX11";
-        };
-        testHome = {
-          home = self.homeConfigurations.testHome.config.home.packages;
-        };
-        testMac = {
-          home = self.homeConfigurations.testMac.config.home.packages;
-        };
-        testDroid = {
-          home = self.nixOnDroidConfigurations.testDroid.config.home-manager.config.home.packages;
-        };
-      };
-    } { inherit lib localLib; }
-    // {
-      module-has-default = mkProblemCheck "module-has-default" modulesMissingDefault;
-      option-has-description = mkProblemCheck "option-has-description" optionDescriptionProblems;
-      option-path-matches-directory = mkProblemCheck "option-path-matches-directory" optionPathProblems;
-      module-isolation = mkProblemCheck "module-isolation" moduleIsolationProblems;
-      no-orphan-module-files = mkProblemCheck "no-orphan-module-files" orphanModuleFiles;
-      module-evaluates-on-base = mkProblemCheck "module-evaluates-on-base" moduleEvalProblems;
-      module-has-effect = mkProblemCheck "module-has-effect" moduleEffectProblems;
-      profile-evaluates = mkProblemCheck "profile-evaluates" profileEvalProblems;
-      all-configurations-evaluate = mkProblemCheck "all-configurations-evaluate" allConfigurationProblems;
-      vars-schema = mkProblemCheck "vars-schema" varsSchemaProblems;
-    }
-    // lib.mapAttrs mkWarningCheck warningChecks;
+  x86_64-linux = {
+    module-has-default = mkProblemCheck "module-has-default" modulesMissingDefault;
+    option-has-description = mkProblemCheck "option-has-description" optionDescriptionProblems;
+    option-path-matches-directory = mkProblemCheck "option-path-matches-directory" optionPathProblems;
+    module-isolation = mkProblemCheck "module-isolation" moduleIsolationProblems;
+    no-orphan-module-files = mkProblemCheck "no-orphan-module-files" orphanModuleFiles;
+    module-evaluates-on-base = mkProblemCheck "module-evaluates-on-base" moduleEvalProblems;
+    module-has-effect = mkProblemCheck "module-has-effect" moduleEffectProblems;
+    profile-evaluates = mkProblemCheck "profile-evaluates" profileEvalProblems;
+    all-configurations-evaluate = mkProblemCheck "all-configurations-evaluate" allConfigurationProblems;
+    no-duplicate-packages = mkProblemCheck "no-duplicate-packages" duplicatePackageProblems;
+    vars-schema = mkProblemCheck "vars-schema" varsSchemaProblems;
+  }
+  // lib.mapAttrs mkWarningCheck warningChecks;
 }
