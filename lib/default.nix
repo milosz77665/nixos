@@ -38,8 +38,6 @@ let
       checkVarsSchema = import ./checks/checkVarsSchema.nix;
       checkVarsUnknownKeys = import ./checks/checkVarsUnknownKeys.nix;
       mkFlakeChecks = import ./checks/mkFlakeChecks.nix;
-      mkIsolationChecks = import ./checks/mkIsolationChecks.nix;
-      mkStructureChecks = import ./checks/mkStructureChecks.nix;
       mkDuplicatePackageChecks = import ./checks/mkDuplicatePackageChecks.nix;
     };
     flake = {

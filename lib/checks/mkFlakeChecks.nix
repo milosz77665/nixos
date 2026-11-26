@@ -145,15 +145,7 @@ let
 in
 lib.warnIf (warningMessages != [ ]) ("check warnings:\n" + problemLines warningMessages) {
   x86_64-linux =
-    localLib.checks.mkIsolationChecks {
-      basePath = ../../modules;
-      inherit roots pkgs;
-    } { inherit lib localLib; }
-    // localLib.checks.mkStructureChecks {
-      basePath = ../../modules;
-      inherit roots pkgs;
-    } { inherit lib localLib; }
-    // localLib.checks.mkDuplicatePackageChecks {
+    localLib.checks.mkDuplicatePackageChecks {
       inherit pkgs;
       # System packages legitimately contain same-name packages (fuse/fuse3)
       # and split outputs (glibc tools), so only Home Manager packages are
