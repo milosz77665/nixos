@@ -1,9 +1,9 @@
 { lib }:
 let
-  getFiles = import ./getFiles.nix { inherit lib; };
+  getFilePaths = import ./getFilePaths.nix { inherit lib; };
 in
 # Returns orphaned files as lists of path segments relative to `basePath`
-# (the same shape as `getFiles`).
+# (the same shape as `getFilePaths`).
 {
   basePath,
   roots,
@@ -15,7 +15,7 @@ in
   ],
 }:
 let
-  nixFiles = builtins.filter (file: lib.hasSuffix ".nix" (lib.last file)) (getFiles {
+  nixFiles = builtins.filter (file: lib.hasSuffix ".nix" (lib.last file)) (getFilePaths {
     inherit basePath roots;
     ignoredDirectories = [ "dotfiles" ];
   });

@@ -15,7 +15,7 @@ let
       getDirectories = import ./utils/getDirectories.nix { inherit lib; };
       getModuleDirectories = import ./utils/getModuleDirectories.nix { inherit lib; };
       getOptionPaths = import ./utils/getOptionPaths.nix { inherit lib; };
-      getFiles = import ./utils/getFiles.nix { inherit lib; };
+      getFilePaths = import ./utils/getFilePaths.nix { inherit lib; };
       getOrphanModuleFiles = import ./utils/getOrphanModuleFiles.nix { inherit lib; };
       checkVarsSchema = import ./utils/checkVarsSchema.nix { inherit lib; };
       varsSchemaPaths = import ./utils/varsSchemaPaths.nix;
