@@ -17,4 +17,10 @@
 
     expected = [ ];
   };
+
+  "test utils.getDirectories: should return an empty list for a nonexistent path" = {
+    expr = localLib.utils.getDirectories { path = ../fixtures/getDirectories/does-not-exist; };
+
+    expected = [ ];
+  };
 }

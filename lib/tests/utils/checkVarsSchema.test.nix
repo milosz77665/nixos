@@ -60,6 +60,14 @@ in
     expected = [ "systemStateVersion is not a string" ];
   };
 
+  "test utils.checkVarsSchema: should report missing homeStateVersion" = {
+    expr = localLib.utils.checkVarsSchema {
+      vars = removeAttrs validVars [ "homeStateVersion" ];
+    };
+
+    expected = [ "missing homeStateVersion" ];
+  };
+
   "test utils.checkVarsSchema: should report missing paths" = {
     expr = localLib.utils.checkVarsSchema {
       vars = validVars // {

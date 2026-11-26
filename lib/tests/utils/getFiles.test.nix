@@ -64,4 +64,13 @@ in
 
     expected = [ ];
   };
+
+  "test utils.getFiles: should return an empty list for an empty roots list" = {
+    expr = localLib.utils.getFiles {
+      inherit basePath;
+      roots = [ ];
+    };
+
+    expected = [ ];
+  };
 }

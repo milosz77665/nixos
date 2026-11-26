@@ -4,6 +4,7 @@ let
   baseGrouped = ../fixtures/mkModulesImporter/grouped-programs;
   baseEmpty = ../fixtures/getDirectories/empty-folder;
   baseDotfiles = ../fixtures/getModuleDirectories/with-dotfiles;
+  baseNestedModule = ../fixtures/getModuleDirectories/nested-module;
 in
 {
   "test utils.getModuleDirectories: should only return directories with default.nix" = {
@@ -95,6 +96,26 @@ in
     expr = localLib.utils.getModuleDirectories { basePath = baseEmpty; };
 
     expected = [ ];
+  };
+
+  "test utils.getModuleDirectories: should return an empty list for a nonexistent basePath" = {
+    expr = localLib.utils.getModuleDirectories {
+      basePath = ../fixtures/getModuleDirectories/does-not-exist;
+    };
+
+    expected = [ ];
+  };
+
+  "test utils.getModuleDirectories: should stop walking at a directory that is itself a module" = {
+    expr = localLib.utils.getModuleDirectories { basePath = baseNestedModule; };
+
+    expected = [
+      {
+        path = baseNestedModule + "/parent";
+        relative = [ "parent" ];
+        name = "parent";
+      }
+    ];
   };
 
   "test utils.getModuleDirectories: should skip dotfiles directories" = {

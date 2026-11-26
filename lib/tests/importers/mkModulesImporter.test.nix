@@ -2,6 +2,7 @@
 let
   basePrograms = ../fixtures/mkModulesImporter/programs;
   baseGrouped = ../fixtures/mkModulesImporter/grouped-programs;
+  baseEmpty = ../fixtures/getDirectories/empty-folder;
 in
 {
   "test importers.mkModulesImporter: should discover and resolve direct module subdirectories for a specified target" =
@@ -62,4 +63,26 @@ in
         ];
       };
     };
+
+  "test importers.mkModulesImporter: should return empty imports array for an empty basePath" = {
+    expr = localLib.importers.mkModulesImporter {
+      target = "home";
+      basePath = baseEmpty;
+    } { inherit lib localLib; };
+
+    expected = {
+      imports = [ ];
+    };
+  };
+
+  "test importers.mkModulesImporter: should return empty imports array for a nonexistent basePath" = {
+    expr = localLib.importers.mkModulesImporter {
+      target = "home";
+      basePath = ../fixtures/mkModulesImporter/does-not-exist;
+    } { inherit lib localLib; };
+
+    expected = {
+      imports = [ ];
+    };
+  };
 }

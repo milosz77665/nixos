@@ -30,4 +30,26 @@
       imports = [ ];
     };
   };
+
+  "test importers.mkImporter: should return empty imports array for an empty target list" = {
+    expr = localLib.importers.mkImporter {
+      targets = [ ];
+      basePath = ../fixtures/mkImporter/modules;
+    } { inherit lib localLib; };
+
+    expected = {
+      imports = [ ];
+    };
+  };
+
+  "test importers.mkImporter: should return empty imports array for a nonexistent basePath" = {
+    expr = localLib.importers.mkImporter {
+      targets = [ "default" ];
+      basePath = ../fixtures/mkImporter/does-not-exist;
+    } { inherit lib localLib; };
+
+    expected = {
+      imports = [ ];
+    };
+  };
 }

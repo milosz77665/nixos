@@ -58,4 +58,14 @@ in
 
     expected = [ ];
   };
+
+  "test utils.getOptionPaths: should collect an option at the top level" = {
+    expr = localLib.utils.getOptionPaths {
+      foo = {
+        _type = "option";
+      };
+    };
+
+    expected = [ [ "foo" ] ];
+  };
 }
