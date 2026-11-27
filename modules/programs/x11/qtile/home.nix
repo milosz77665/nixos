@@ -8,7 +8,10 @@ let
   cfg = config.programs.x11.qtile;
 in
 {
-  config = lib.mkIf (cfg.enable && pkgs.stdenv.isLinux) {
+  # nix-on-droid has no X11 session, so there is nothing useful to install.
+  config = lib.mkIf (cfg.enable && pkgs.stdenv.isLinux && config.core.host.kind != "droid") {
+    # system.nix only applies on NixOS, but home.nix still installs the
+    # dotfiles on standalone Home Manager when the display matches.
     assertions = [
       {
         assertion = config.core.host.display == "x11";

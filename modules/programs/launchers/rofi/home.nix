@@ -37,7 +37,17 @@ let
   };
 in
 {
-  config = lib.mkIf (cfg.enable && pkgs.stdenv.isLinux) {
+  # nix-on-droid has no desktop session, so there is nothing useful to install.
+  config = lib.mkIf (cfg.enable && pkgs.stdenv.isLinux && config.core.host.kind != "droid") {
+    # system.nix only applies on NixOS, but home.nix still installs the
+    # dotfiles on standalone Home Manager when a graphical session exists.
+    assertions = [
+      {
+        assertion = config.core.host.display != "none";
+        message = "programs.launchers.rofi requires a graphical session (core.host.display must not be \"none\").";
+      }
+    ];
+
     programs.rofi.enable = true;
     xdg.configFile."rofi".source = ./dotfiles;
 
