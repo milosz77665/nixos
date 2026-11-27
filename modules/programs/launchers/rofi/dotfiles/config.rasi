@@ -6,5 +6,8 @@ configuration {
     display-drun: " Apps";
 }
 
+/* Used when the generated pywal/palette file is not available. */
+@import "colors-fallback.rasi"
+/* Generated file; when present it overrides the fallback above. */
 @import "~/.cache/wal/colors-rofi-dark.rasi"
 @import "~/.config/rofi/themes/wal-dark-rounded.rasi"

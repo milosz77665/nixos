@@ -1,0 +1,25 @@
+/*
+ * Fallback palette used when ~/.cache/wal/colors-rofi-dark.rasi is absent.
+ * It mirrors the default blueberry-banana palette from theme.palette.
+ * The generated pywal/palette file, when present, is imported afterwards and
+ * overrides these values.
+ */
+
+* {
+    background:                     #191328;
+    foreground:                     #cccccc;
+    normal-background:              #191328;
+    normal-foreground:              #cccccc;
+    alternate-normal-background:    #392a48;
+    alternate-normal-foreground:    #cccccc;
+    selected-normal-background:     #22a2c9;
+    selected-normal-foreground:     #191328;
+    active-background:              #42a36b;
+    active-foreground:              #191328;
+    urgent-background:              #e05561;
+    urgent-foreground:              #191328;
+    selected-active-background:     #22a2c9;
+    selected-active-foreground:     #cccccc;
+    selected-urgent-background:     #ff6e7a;
+    selected-urgent-foreground:     #cccccc;
+}
