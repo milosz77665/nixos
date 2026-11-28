@@ -15,7 +15,8 @@ let
   lib = inputs.nixpkgs.lib;
 
   vars = import ./loadVars.nix {
-    inherit hostName customVarsPath;
+    inherit hostName customVarsPath lib;
+    requiredPaths = localLib.utils.varsSchemaPaths.nixosRequiredPaths;
     requireSystemStateVersion = true;
   };
 

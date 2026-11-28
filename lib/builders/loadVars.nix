@@ -1,6 +1,8 @@
 {
   hostName,
+  lib,
   customVarsPath ? null,
+  requiredPaths ? (import ../utils/varsSchemaPaths.nix).commonRequiredPaths,
   requireSystemStateVersion ? false,
 }:
 let
@@ -14,10 +16,11 @@ let
 
   vars = import varsPath;
 
-  systemStateVersion = vars.systemStateVersion or null;
+  schemaProblems = (import ../utils/checkVarsSchema.nix { inherit lib; }) {
+    inherit vars requiredPaths requireSystemStateVersion;
+  };
 
-  validSystemStateVersion =
-    builtins.isString systemStateVersion && builtins.match "[0-9]+\\.[0-9]+" systemStateVersion != null;
+  formatProblems = lib.concatMapStringsSep "\n" (problem: "  - ${problem}");
 in
 if !(builtins.pathExists varsPath) then
   throw ''
@@ -25,12 +28,11 @@ if !(builtins.pathExists varsPath) then
     ${hint}
     Local builds must use path:$PWD#${hostName} so Nix sees untracked files.
   ''
-else if requireSystemStateVersion && !validSystemStateVersion then
+else if schemaProblems != [ ] then
   throw ''
-    Missing or invalid systemStateVersion in vars for host "${hostName}": ${toString varsPath}
+    Invalid vars for host "${hostName}": ${toString varsPath}
 
-    Set systemStateVersion to a version such as "25.11".
-    It is required for NixOS and nix-on-droid hosts; standalone Home Manager hosts use only homeStateVersion.
+    ${formatProblems schemaProblems}
   ''
 else
   vars

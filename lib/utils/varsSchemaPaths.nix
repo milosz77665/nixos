@@ -1,7 +1,37 @@
-# Paths of the keys accepted by the vars schema. `systemStateVersion` is
-# optional for non-system hosts, so it is known but not required.
+# Paths of the keys accepted by the vars schema. Hosts require only the keys
+# their builders and enabled modules consume; conditional keys stay known so
+# typo warnings still cover them.
 let
-  requiredPaths = [
+  commonRequiredPaths = [
+    [
+      "user"
+      "name"
+    ]
+    [ "homeStateVersion" ]
+    [ "homeDirectory" ]
+  ];
+
+  nixosRequiredPaths = commonRequiredPaths ++ [
+    [
+      "user"
+      "fullName"
+    ]
+  ];
+
+  gitRequiredPaths = [
+    [
+      "git"
+      "username"
+    ]
+    [
+      "git"
+      "email"
+    ]
+  ];
+
+  liveDotfilesRequiredPaths = [ [ "repoPath" ] ];
+
+  knownPaths = [
     [
       "user"
       "name"
@@ -11,6 +41,7 @@ let
       "fullName"
     ]
     [ "homeStateVersion" ]
+    [ "systemStateVersion" ]
     [ "homeDirectory" ]
     [ "repoPath" ]
     [
@@ -24,6 +55,11 @@ let
   ];
 in
 {
-  inherit requiredPaths;
-  knownPaths = requiredPaths ++ [ [ "systemStateVersion" ] ];
+  inherit
+    commonRequiredPaths
+    nixosRequiredPaths
+    gitRequiredPaths
+    liveDotfilesRequiredPaths
+    knownPaths
+    ;
 }

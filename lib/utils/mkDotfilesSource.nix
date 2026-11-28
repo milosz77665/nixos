@@ -1,4 +1,8 @@
 { lib, projectRoot }:
+let
+  schemaPaths = import ./varsSchemaPaths.nix;
+  checkVarsSchema = import ./checkVarsSchema.nix { inherit lib; };
+in
 {
   config,
   vars,
@@ -17,19 +21,27 @@ let
     else
       null;
 
-  repoPath = vars.repoPath or null;
-  validRepoPath = builtins.isString repoPath && lib.hasPrefix "/" repoPath;
+  liveProblems = checkVarsSchema {
+    inherit vars;
+    requiredPaths = schemaPaths.liveDotfilesRequiredPaths;
+  };
+
+  formatProblems = lib.concatMapStringsSep "\n" (problem: "  - ${problem}");
 in
 if mode == "store" then
   source
 else if mode == "live" then
   if relativePath == null then
     throw "mkDotfilesSource: source ${sourceString} is outside the project root ${projectRootString}"
-  else if !validRepoPath then
-    throw "mkDotfilesSource: vars.repoPath must be an absolute path for live dotfiles"
+  else if liveProblems != [ ] then
+    throw ''
+      mkDotfilesSource: invalid vars for live dotfiles:
+
+      ${formatProblems liveProblems}
+    ''
   else
     config.lib.file.mkOutOfStoreSymlink (
-      if relativePath == "" then repoPath else "${repoPath}/${relativePath}"
+      if relativePath == "" then vars.repoPath else "${vars.repoPath}/${relativePath}"
     )
 else
   throw "mkDotfilesSource: unknown dotfiles mode ${toString mode}"

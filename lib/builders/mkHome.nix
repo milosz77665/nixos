@@ -18,7 +18,7 @@ let
 
   lib = inputs.nixpkgs.lib;
 
-  vars = import ./loadVars.nix { inherit hostName customVarsPath; };
+  vars = import ./loadVars.nix { inherit hostName customVarsPath lib; };
 
   modulesPath =
     if customModulesPath != null then customModulesPath else ../../hosts/${hostName}/modules.nix;

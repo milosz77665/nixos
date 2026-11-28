@@ -4,7 +4,7 @@ let
 in
 {
   vars,
-  requiredPaths ? schemaPaths.requiredPaths,
+  requiredPaths ? schemaPaths.commonRequiredPaths,
   requireSystemStateVersion ? false,
 }:
 let

@@ -76,6 +76,7 @@ in
           username = "alice";
         };
       };
+      requiredPaths = localLib.utils.varsSchemaPaths.gitRequiredPaths;
     };
 
     expected = [ "missing git.email" ];
@@ -113,6 +114,7 @@ in
       vars = validVars // {
         repoPath = "nixos";
       };
+      requiredPaths = localLib.utils.varsSchemaPaths.liveDotfilesRequiredPaths;
     };
 
     expected = [ "repoPath must be an absolute path" ];
