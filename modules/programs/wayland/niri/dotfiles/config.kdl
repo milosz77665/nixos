@@ -1,4 +1,4 @@
-spawn-at-startup "sh" "-c" "exec swaybg -i \"$HOME/.cache/wal/wallpaper\""
+spawn-at-startup "sh" "-c" "wall=$(cat \"$HOME/.cache/wal/wallpaper\" 2>/dev/null); [ -n \"$wall\" ] && [ -f \"$wall\" ] && exec swaybg -i \"$wall\""
 layout {
     gaps 16
     center-focused-column "always"
@@ -35,7 +35,7 @@ binds {
         quit
     }
     Mod+Alt+L {
-        spawn "sh" "-c" "exec swaylock -f -i \"$HOME/.cache/wal/wallpaper\""
+        spawn "sh" "-c" "wall=$(cat \"$HOME/.cache/wal/wallpaper\" 2>/dev/null); if [ -n \"$wall\" ] && [ -f \"$wall\" ]; then exec swaylock -f -i \"$wall\"; else exec swaylock -f; fi"
     }
     XF86MonBrightnessUp allow-when-locked=true {
         spawn "brightnessctl" "set" "5%+"

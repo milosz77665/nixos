@@ -3,8 +3,19 @@ from libqtile import hook
 import os
 import subprocess
 
-from .variables import DEFAULT_WALLPAPER_PATH, MONITOR_CONFIG_PATH
+from .variables import WALLPAPER_METADATA_PATH, MONITOR_CONFIG_PATH
 from .utils.touchpad import configure_touchpad
+
+
+def _wallpaper_path():
+    try:
+        with open(WALLPAPER_METADATA_PATH, "r", encoding="utf-8") as f:
+            path = f.read().rstrip("\r\n")
+    except OSError:
+        return None
+    if not path or not os.path.isfile(path):
+        return None
+    return path
 
 
 @hook.subscribe.startup_once
@@ -34,12 +45,13 @@ def autostart():
     #     subprocess.Popen(["lxpolkit"])
 
     # Wallpaper
-    if os.path.exists(DEFAULT_WALLPAPER_PATH):
-        subprocess.Popen(["betterlockscreen", "-u", DEFAULT_WALLPAPER_PATH])
+    wallpaper = _wallpaper_path()
+    if wallpaper:
+        subprocess.Popen(["betterlockscreen", "-u", wallpaper])
         if os.environ.get("XDG_SESSION_TYPE") == "wayland":
-            subprocess.Popen(["swaybg", "-i", DEFAULT_WALLPAPER_PATH])
+            subprocess.Popen(["swaybg", "-i", wallpaper])
         else:
-            subprocess.Popen(["feh", "--bg-fill", DEFAULT_WALLPAPER_PATH])
+            subprocess.Popen(["feh", "--bg-fill", wallpaper])
 
     # Screensaver
     # subprocess.Popen(["xscreensaver", "-no-splash"])

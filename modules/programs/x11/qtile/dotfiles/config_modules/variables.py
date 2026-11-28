@@ -51,7 +51,7 @@ GROUPS = [
 ]
 
 # Wallpaper
-DEFAULT_WALLPAPER_PATH = os.path.expanduser("~/.cache/wal/wallpaper")
+WALLPAPER_METADATA_PATH = os.path.expanduser("~/.cache/wal/wallpaper")
 WALLPAPER_DIR = os.path.expanduser("~/wallpapers")
 
 # Variables retro
