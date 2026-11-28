@@ -12,18 +12,17 @@ let
 
   colorNames = map (index: "color${toString index}") (lib.range 0 15);
 
-  colorsPath = "${config.xdg.cacheHome}/wal/colors.css";
+  # Matches pywal's built-in waybar template, which uses GTK 3 color syntax.
+  colorsPath = "${config.xdg.cacheHome}/wal/colors-waybar.css";
   colors = localLib.utils.mkPaletteFile {
     inherit pkgs palette;
-    name = "waybar-colors.css";
+    name = "colors-waybar.css";
     target = colorsPath;
     template = ''
-      :root {
-          --background: {background};
-          --foreground: {foreground};
-          --cursor: {cursor};
-      ${lib.concatMapStringsSep "\n" (colorName: "    --${colorName}: {${colorName}};") colorNames}
-      }
+      @define-color background {background};
+      @define-color foreground {foreground};
+      @define-color cursor {cursor};
+      ${lib.concatMapStringsSep "\n" (colorName: "@define-color ${colorName} {${colorName}};") colorNames}
     '';
   };
 in
@@ -56,9 +55,9 @@ in
         config.lib.file.mkOutOfStoreSymlink "${vars.repoPath}/modules/programs/wayland/waybar/dotfiles/config.jsonc";
       "waybar/style.css".source =
         config.lib.file.mkOutOfStoreSymlink "${vars.repoPath}/modules/programs/wayland/waybar/dotfiles/style.css";
-      # Shared with pywal so the last writer wins. The target is mutable, while
-      # the symlink itself is stable across rebuilds.
-      "waybar/colors.css".source = config.lib.file.mkOutOfStoreSymlink colorsPath;
+      # Shared with pywal's waybar export so the last writer wins. The target is
+      # mutable, while the symlink itself is stable across rebuilds.
+      "waybar/colors-waybar.css".source = config.lib.file.mkOutOfStoreSymlink colorsPath;
     };
 
     home.activation.writeWaybarPaletteColors = lib.mkIf config.theme.palette.enable colors.activation;

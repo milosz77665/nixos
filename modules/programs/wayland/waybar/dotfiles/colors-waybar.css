@@ -1,0 +1,27 @@
+/*
+ * Fallback palette used when ~/.cache/wal/colors-waybar.css is absent.
+ * It mirrors the default blueberry-banana palette from theme.palette.
+ * Home Manager overrides this file separately with the generated palette when
+ * the module is managed by Nix.
+ */
+
+@define-color background #191328;
+@define-color foreground #cccccc;
+@define-color cursor #f6eb61;
+
+@define-color color0 #191328;
+@define-color color1 #e05561;
+@define-color color2 #42a36b;
+@define-color color3 #f6eb61;
+@define-color color4 #22a2c9;
+@define-color color5 #8f5da8;
+@define-color color6 #22a2c9;
+@define-color color7 #cccccc;
+@define-color color8 #392a48;
+@define-color color9 #ff6e7a;
+@define-color color10 #5cdb87;
+@define-color color11 #fffa8c;
+@define-color color12 #4bbedb;
+@define-color color13 #b48ac9;
+@define-color color14 #4bbedb;
+@define-color color15 #ffffff;
