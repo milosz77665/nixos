@@ -51,9 +51,22 @@ inputs.nix-on-droid.lib.nixOnDroidConfiguration {
     # mkSystem: core.host and core.theme defaults must be visible in both trees.
     ../../modules/core/host.nix
     ../../modules/core/theme.nix
-    {
+    ({ config, ... }: {
       core.host.kind = "droid";
-    }
+      user.userName = vars.user.name;
+
+      # nix-on-droid fixes user.home; report a mismatch instead of overriding it.
+      assertions = [
+        {
+          assertion = vars.homeDirectory == toString config.user.home;
+          message = ''
+            vars.homeDirectory for host "${hostName}" must match the nix-on-droid home directory.
+            vars.homeDirectory: ${vars.homeDirectory}
+            nix-on-droid user.home: ${toString config.user.home}
+          '';
+        }
+      ];
+    })
   ]
   ++ localLib.importers.mkRootImports {
     modulesPath = ../../modules;
@@ -74,8 +87,8 @@ inputs.nix-on-droid.lib.nixOnDroidConfiguration {
           core.c-toolchain.enable = lib.mkDefault true;
           programs.home-manager.enable = true;
           home = {
-            username = vars.user.name;
-            homeDirectory = vars.homeDirectory;
+            # username and homeDirectory are inherited from the nix-on-droid
+            # account (user.userName and user.home).
             stateVersion = vars.homeStateVersion;
           };
 
