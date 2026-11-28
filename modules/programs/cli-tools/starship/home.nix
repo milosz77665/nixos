@@ -1,6 +1,7 @@
 {
   lib,
   config,
+  localLib,
   vars,
   ...
 }:
@@ -14,7 +15,10 @@ in
       enableBashIntegration = true;
     };
 
-    xdg.configFile."starship.toml".source =
-      config.lib.file.mkOutOfStoreSymlink "${vars.repoPath}/modules/programs/cli-tools/starship/dotfiles/starship.toml";
+    xdg.configFile."starship.toml".source = localLib.utils.mkDotfilesSource {
+      inherit config vars;
+      source = ./dotfiles/starship.toml;
+      mode = cfg.dotfiles.mode;
+    };
   };
 }

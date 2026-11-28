@@ -2,6 +2,7 @@
   lib,
   pkgs,
   config,
+  localLib,
   vars,
   ...
 }:
@@ -28,7 +29,10 @@ in
       playerctl
     ];
 
-    xdg.configFile."niri".source =
-      config.lib.file.mkOutOfStoreSymlink "${vars.repoPath}/modules/programs/wayland/niri/dotfiles";
+    xdg.configFile."niri".source = localLib.utils.mkDotfilesSource {
+      inherit config vars;
+      source = ./dotfiles;
+      mode = cfg.dotfiles.mode;
+    };
   };
 }

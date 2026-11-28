@@ -2,6 +2,7 @@
   lib,
   pkgs,
   config,
+  localLib,
   vars,
   ...
 }:
@@ -28,7 +29,10 @@ in
       xinput
     ];
 
-    xdg.configFile."qtile".source =
-      config.lib.file.mkOutOfStoreSymlink "${vars.repoPath}/modules/programs/x11/qtile/dotfiles";
+    xdg.configFile."qtile".source = localLib.utils.mkDotfilesSource {
+      inherit config vars;
+      source = ./dotfiles;
+      mode = cfg.dotfiles.mode;
+    };
   };
 }

@@ -51,10 +51,16 @@ in
     };
 
     xdg.configFile = {
-      "waybar/config.jsonc".source =
-        config.lib.file.mkOutOfStoreSymlink "${vars.repoPath}/modules/programs/wayland/waybar/dotfiles/config.jsonc";
-      "waybar/style.css".source =
-        config.lib.file.mkOutOfStoreSymlink "${vars.repoPath}/modules/programs/wayland/waybar/dotfiles/style.css";
+      "waybar/config.jsonc".source = localLib.utils.mkDotfilesSource {
+        inherit config vars;
+        source = ./dotfiles/config.jsonc;
+        mode = cfg.dotfiles.mode;
+      };
+      "waybar/style.css".source = localLib.utils.mkDotfilesSource {
+        inherit config vars;
+        source = ./dotfiles/style.css;
+        mode = cfg.dotfiles.mode;
+      };
       # Shared with pywal's waybar export so the last writer wins. The target is
       # mutable, while the symlink itself is stable across rebuilds.
       "waybar/colors-waybar.css".source = config.lib.file.mkOutOfStoreSymlink colorsPath;

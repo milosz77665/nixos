@@ -46,6 +46,7 @@ inputs.nixpkgs.lib.nixosSystem {
     # cross that boundary).
     ../../modules/core/host.nix
     ../../modules/core/theme.nix
+    ../../modules/core/dotfiles.nix
     {
       core.host.kind = "nixos";
     }
@@ -88,6 +89,7 @@ inputs.nixpkgs.lib.nixosSystem {
               ../../modules/core/c-toolchain.nix
               ../../modules/core/host.nix
               ../../modules/core/theme.nix
+              ../../modules/core/dotfiles.nix
               {
                 core.host.kind = "nixos";
               }

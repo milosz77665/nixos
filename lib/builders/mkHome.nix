@@ -39,6 +39,7 @@ inputs.home-manager.lib.homeManagerConfiguration {
     ../../modules/core/c-toolchain.nix
     ../../modules/core/host.nix
     ../../modules/core/theme.nix
+    ../../modules/core/dotfiles.nix
     {
       core.host.kind = "home";
     }

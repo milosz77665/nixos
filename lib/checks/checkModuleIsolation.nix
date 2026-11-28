@@ -76,6 +76,7 @@ let
       evaluated = lib.evalModules {
         modules = [
           stubs.${kind}
+          ../../modules/core/dotfiles.nix
         ]
         ++ moduleDefaults
         ++ [

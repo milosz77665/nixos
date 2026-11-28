@@ -51,6 +51,7 @@ inputs.nix-on-droid.lib.nixOnDroidConfiguration {
     # mkSystem: core.host and core.theme defaults must be visible in both trees.
     ../../modules/core/host.nix
     ../../modules/core/theme.nix
+    ../../modules/core/dotfiles.nix
     ({ config, ... }: {
       core.host.kind = "droid";
       user.userName = vars.user.name;
@@ -98,6 +99,7 @@ inputs.nix-on-droid.lib.nixOnDroidConfiguration {
             ../../modules/core/c-toolchain.nix
             ../../modules/core/host.nix
             ../../modules/core/theme.nix
+            ../../modules/core/dotfiles.nix
             {
               core.host.kind = "droid";
             }

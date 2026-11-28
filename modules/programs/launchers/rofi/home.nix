@@ -50,8 +50,11 @@ in
     ];
 
     programs.rofi.enable = true;
-    xdg.configFile."rofi".source =
-      config.lib.file.mkOutOfStoreSymlink "${vars.repoPath}/modules/programs/launchers/rofi/dotfiles";
+    xdg.configFile."rofi".source = localLib.utils.mkDotfilesSource {
+      inherit config vars;
+      source = ./dotfiles;
+      mode = cfg.dotfiles.mode;
+    };
 
     # Shared with pywal so the last writer wins. The rofi dotfiles import this
     # path directly, so no Home Manager-owned color file can pin it to the store.

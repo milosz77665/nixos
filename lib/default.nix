@@ -23,6 +23,10 @@ let
       getDuplicatePackages = import ./utils/getDuplicatePackages.nix { inherit lib; };
       mkMutableFileActivation = import ./utils/mkMutableFileActivation.nix { inherit lib; };
       mkPaletteFile = import ./utils/mkPaletteFile.nix { inherit lib; };
+      mkDotfilesSource = import ./utils/mkDotfilesSource.nix {
+        inherit lib;
+        projectRoot = ../.;
+      };
     };
     checks = {
       checkModuleHasDefault = import ./checks/checkModuleHasDefault.nix;
