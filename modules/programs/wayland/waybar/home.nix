@@ -3,6 +3,7 @@
   pkgs,
   config,
   localLib,
+  vars,
   ...
 }:
 let
@@ -50,8 +51,10 @@ in
     };
 
     xdg.configFile = {
-      "waybar/config.jsonc".source = ./dotfiles/config.jsonc;
-      "waybar/style.css".source = ./dotfiles/style.css;
+      "waybar/config.jsonc".source =
+        config.lib.file.mkOutOfStoreSymlink "${vars.repoPath}/modules/programs/wayland/waybar/dotfiles/config.jsonc";
+      "waybar/style.css".source =
+        config.lib.file.mkOutOfStoreSymlink "${vars.repoPath}/modules/programs/wayland/waybar/dotfiles/style.css";
       # Shared with pywal so the last writer wins. The target is mutable, while
       # the symlink itself is stable across rebuilds.
       "waybar/colors.css".source = config.lib.file.mkOutOfStoreSymlink colorsPath;

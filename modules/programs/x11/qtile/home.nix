@@ -2,6 +2,7 @@
   lib,
   pkgs,
   config,
+  vars,
   ...
 }:
 let
@@ -27,9 +28,7 @@ in
       xinput
     ];
 
-    xdg.configFile."qtile" = {
-      source = ./dotfiles;
-      recursive = true;
-    };
+    xdg.configFile."qtile".source =
+      config.lib.file.mkOutOfStoreSymlink "${vars.repoPath}/modules/programs/x11/qtile/dotfiles";
   };
 }
