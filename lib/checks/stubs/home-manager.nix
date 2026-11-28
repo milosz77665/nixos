@@ -27,7 +27,7 @@ in
           };
           homeDirectory = lib.mkOption {
             type = lib.types.str;
-            default = "/home/name";
+            default = "/home/${config.home.username}";
           };
           username = lib.mkOption {
             type = lib.types.str;
@@ -82,11 +82,11 @@ in
     systemd.user.services = anyAttrs;
     xdg.cacheHome = lib.mkOption {
       type = lib.types.str;
-      default = "/home/name/.cache";
+      default = "${config.home.homeDirectory}/.cache";
     };
     xdg.configHome = lib.mkOption {
       type = lib.types.str;
-      default = "/home/name/.config";
+      default = "${config.home.homeDirectory}/.config";
     };
     xdg.configFile = anyAttrs;
     xdg.mimeApps = anyAttrs;

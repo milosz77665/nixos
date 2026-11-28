@@ -11,6 +11,7 @@ let
     ]
     [ "homeStateVersion" ]
     [ "homeDirectory" ]
+    [ "repoPath" ]
     [
       "git"
       "username"
@@ -22,13 +23,14 @@ let
     [ "systemStateVersion" ]
   ];
 
-  validVars = {
+  validVars = rec {
     user = {
       name = "alice";
       fullName = "Alice Smith";
     };
     homeStateVersion = "25.11";
-    homeDirectory = "/home/alice";
+    homeDirectory = "/home/${user.name}";
+    repoPath = "${homeDirectory}/.config/nixos";
     git = {
       username = "alice";
       email = "alice@example.com";

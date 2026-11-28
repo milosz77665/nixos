@@ -33,6 +33,8 @@ rec {
   # Linux: "/home/${user.name}", macOS: "/Users/${user.name}",
   # nix-on-droid: "/data/data/com.termux.nix/files/home".
   homeDirectory = "/home/${user.name}";
+  # Absolute path to this repository checkout, used for live dotfile symlinks.
+  repoPath = "${homeDirectory}/.config/nixos";
 
   git = {
     username = "Alice Smith";

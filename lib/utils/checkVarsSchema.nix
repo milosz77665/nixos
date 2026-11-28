@@ -29,6 +29,7 @@ let
   homeStateVersion = get [ "homeStateVersion" ];
   systemStateVersion = get [ "systemStateVersion" ];
   homeDirectory = get [ "homeDirectory" ];
+  repoPath = get [ "repoPath" ];
 in
 builtins.map (path: "missing ${pathToString path}") missing
 ++ builtins.map (path: "${pathToString path} is not a string") notString
@@ -41,3 +42,6 @@ builtins.map (path: "missing ${pathToString path}") missing
 ++ lib.optional (
   lib.isString homeDirectory && !(lib.hasPrefix "/" homeDirectory)
 ) "homeDirectory must be an absolute path"
+++ lib.optional (
+  lib.isString repoPath && !(lib.hasPrefix "/" repoPath)
+) "repoPath must be an absolute path"

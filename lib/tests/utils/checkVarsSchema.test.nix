@@ -1,12 +1,13 @@
 { lib, localLib }:
 let
-  validVars = {
+  validVars = rec {
     user = {
       name = "alice";
       fullName = "Alice Smith";
     };
     homeStateVersion = "25.11";
-    homeDirectory = "/home/alice";
+    homeDirectory = "/home/${user.name}";
+    repoPath = "${homeDirectory}/.config/nixos";
     git = {
       username = "alice";
       email = "alice@example.com";
@@ -105,5 +106,15 @@ in
       "homeStateVersion must look like 25.11"
       "homeDirectory must be an absolute path"
     ];
+  };
+
+  "test utils.checkVarsSchema: should report relative repoPath" = {
+    expr = localLib.utils.checkVarsSchema {
+      vars = validVars // {
+        repoPath = "nixos";
+      };
+    };
+
+    expected = [ "repoPath must be an absolute path" ];
   };
 }

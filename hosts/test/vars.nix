@@ -8,6 +8,7 @@ rec {
   homeStateVersion = "26.05";
   systemStateVersion = "26.05";
   homeDirectory = "/home/${user.name}";
+  repoPath = "${homeDirectory}/.config/nixos";
 
   git = {
     username = "user name";

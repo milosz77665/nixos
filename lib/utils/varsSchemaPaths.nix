@@ -12,6 +12,7 @@ let
     ]
     [ "homeStateVersion" ]
     [ "homeDirectory" ]
+    [ "repoPath" ]
     [
       "git"
       "username"

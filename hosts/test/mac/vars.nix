@@ -7,6 +7,7 @@ rec {
   # Standalone Home Manager host: systemStateVersion is not required.
   homeStateVersion = "26.05";
   homeDirectory = "/Users/${user.name}";
+  repoPath = "${homeDirectory}/.config/nixos";
 
   git = {
     username = "user name";
