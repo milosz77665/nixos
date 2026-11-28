@@ -77,7 +77,8 @@ inputs.nixpkgs.lib.nixosSystem {
             programs.home-manager.enable = true;
             home = {
               username = vars.user.name;
-              homeDirectory = vars.homeDirectory;
+              # homeDirectory is inherited from the NixOS account set in
+              # modules/core/nixos/user.nix.
               stateVersion = vars.homeStateVersion;
             };
 
