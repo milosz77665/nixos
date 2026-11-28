@@ -1,12 +1,14 @@
 { lib, localLib, ... }:
 
 # Returns leaf modules whose enabled configuration produces the same result as
-# the disabled one, i.e. `enable = true` has no observable effect.
+# the disabled one, i.e. `enable = true` has no observable effect, for each
+# explicit platform case.
 {
   basePath,
   roots,
   varsPath,
   droidVarsPath,
+  platforms,
 }:
 let
   moduleBase = import ./moduleBase.nix { inherit lib localLib; };
@@ -19,10 +21,11 @@ let
   );
 
   buildConfiguration =
-    kind: display: enable: module:
+    platform: display: enable: module:
     moduleBase.buildConfiguration {
+      kind = platform.target;
+      inherit (platform) system;
       inherit
-        kind
         display
         enable
         module
@@ -35,11 +38,14 @@ let
   # which throw. The built derivation is the observable effect of enabling a
   # module instead.
   targetDerivation =
-    kind: display: enable: module:
+    platform: display: enable: module:
     let
-      configuration = buildConfiguration kind display enable module;
+      configuration = buildConfiguration platform display enable module;
+      layer = platform.layer or platform.target;
     in
-    if kind == "home" then
+    if layer == "droid-home" then
+      configuration.config.home-manager.config.home.activationPackage.drvPath
+    else if platform.target == "home" then
       configuration.activationPackage.drvPath
     else
       configuration.config.system.build.toplevel.drvPath;
@@ -47,11 +53,11 @@ let
   # Nix-on-droid's activation package cannot be forced without its cache, so
   # compare the values of the options the droid file defines instead.
   droidHasEffect =
-    display: module:
+    platform: display: module:
     let
-      enabled = buildConfiguration "droid" display true module;
-      disabled = buildConfiguration "droid" display false module;
-      targetFile = toString (module.path + "/${targetFiles.droid}");
+      enabled = buildConfiguration platform display true module;
+      disabled = buildConfiguration platform display false module;
+      targetFile = toString (module.path + "/${targetFiles.${platform.target}}");
       definedPaths = builtins.filter (
         path:
         let
@@ -71,13 +77,13 @@ let
     valuesJson enabled != valuesJson disabled;
 
   effectOnDisplay =
-    kind: display: module:
+    platform: display: module:
     let
       result = builtins.tryEval (
-        if kind == "droid" then
-          droidHasEffect display module
+        if (platform.strategy or "derivation") == "values" then
+          droidHasEffect platform display module
         else
-          targetDerivation kind display true module != targetDerivation kind display false module
+          targetDerivation platform display true module != targetDerivation platform display false module
       );
     in
     {
@@ -88,7 +94,7 @@ let
   # Stops at the first display that shows an effect, so a display-conditional
   # effect is not missed.
   checkDisplays =
-    kind: module: displays:
+    platform: module: displays:
     if displays == [ ] then
       {
         evaluated = false;
@@ -96,8 +102,8 @@ let
       }
     else
       let
-        outcome = effectOnDisplay kind (builtins.head displays) module;
-        rest = checkDisplays kind module (builtins.tail displays);
+        outcome = effectOnDisplay platform (builtins.head displays) module;
+        rest = checkDisplays platform module (builtins.tail displays);
       in
       if outcome.evaluated && outcome.hasEffect then
         {
@@ -112,21 +118,23 @@ let
 
   # Evaluation failures are reported by checkModuleEvaluatesOnBase.
   checkTarget =
-    kind: module:
+    platform: module:
     let
-      outcome = checkDisplays kind module (candidateDisplays module);
+      outcome = checkDisplays platform module (candidateDisplays module);
     in
     lib.optional (outcome.evaluated && !outcome.hasEffect) (
-      "${module.name} (${kind}): enable = true changes nothing"
+      "${module.name} (${platform.name}): enable = true changes nothing"
     );
+
+  appliesTo =
+    platform: module:
+    (platform.modules == null || builtins.elem module.name platform.modules)
+    && builtins.pathExists (module.path + "/${moduleBase.platformFile platform}");
 
   checkModule =
     module:
     lib.concatMap (
-      kind:
-      lib.optionals (builtins.pathExists (module.path + "/${targetFiles.${kind}}")) (
-        checkTarget kind module
-      )
-    ) (builtins.attrNames targetFiles);
+      platform: lib.optionals (appliesTo platform module) (checkTarget platform module)
+    ) platforms;
 in
 lib.concatMap checkModule modules

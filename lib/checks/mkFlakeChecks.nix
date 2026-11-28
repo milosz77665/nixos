@@ -9,6 +9,64 @@ let
   roots = localLib.flake.moduleRoots.all;
   nixosHomePackages = localLib.flake.nixosHomePackages self;
 
+  # Explicit platform cases for the module checks. The fixture module sets
+  # decide which modules are expected to work on Darwin and in the Droid
+  # Home Manager, so Linux-only applications are not evaluated on every
+  # target. Standalone Linux Home Manager keeps the full module set.
+  moduleDirectories = builtins.filter (module: builtins.head module.relative != "profiles") (
+    localLib.utils.getModuleDirectories {
+      basePath = ../../modules;
+      inherit roots;
+    }
+  );
+
+  enabledModuleNames =
+    configuration:
+    builtins.map (module: module.name) (
+      builtins.filter (
+        module: lib.attrByPath (module.relative ++ [ "enable" ]) false configuration
+      ) moduleDirectories
+    );
+
+  modulePlatforms = [
+    {
+      name = "home/x86_64-linux";
+      target = "home";
+      system = "x86_64-linux";
+      modules = null;
+    }
+    {
+      name = "system/x86_64-linux";
+      target = "system";
+      system = "x86_64-linux";
+      modules = null;
+    }
+    {
+      name = "droid/aarch64-linux";
+      target = "droid";
+      system = "aarch64-linux";
+      strategy = "values";
+      modules = null;
+    }
+    {
+      name = "home/aarch64-darwin";
+      target = "home";
+      system = "aarch64-darwin";
+      modules = enabledModuleNames self.homeConfigurations.testMac.config;
+    }
+    {
+      name = "droid-home/aarch64-linux";
+      target = "droid";
+      layer = "droid-home";
+      system = "aarch64-linux";
+      # The palette module intentionally does not write colors.json in the
+      # nix-on-droid Home Manager tree; nix-on-droid does not consume it.
+      modules = builtins.filter (name: name != "theme-palette") (
+        enabledModuleNames self.nixOnDroidConfigurations.testDroid.config.home-manager.config
+      );
+    }
+  ];
+
   modulesMissingDefault = localLib.checks.checkModuleHasDefault { inherit lib localLib; } {
     basePath = ../../modules;
     inherit roots;
@@ -34,6 +92,7 @@ let
     inherit roots;
     varsPath = ../../hosts/test/vars.nix;
     droidVarsPath = ../../hosts/test/droid/vars.nix;
+    platforms = modulePlatforms;
   };
 
   moduleEffectProblems = localLib.checks.checkModuleHasEffect { inherit lib localLib; } {
@@ -41,6 +100,7 @@ let
     inherit roots;
     varsPath = ../../hosts/test/vars.nix;
     droidVarsPath = ../../hosts/test/droid/vars.nix;
+    platforms = modulePlatforms;
   };
 
   profileEvalProblems = localLib.checks.checkProfileEvaluates { inherit lib localLib; } {

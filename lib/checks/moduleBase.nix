@@ -9,6 +9,21 @@ rec {
     droid = "droid.nix";
   };
 
+  # Default system per target tree. Platform checks override it explicitly.
+  defaultSystems = {
+    home = "x86_64-linux";
+    system = "x86_64-linux";
+    droid = "aarch64-linux";
+  };
+
+  # Target file a platform case exercises. The Home Manager tree embedded in
+  # nix-on-droid is built from the droid builder but uses `home.nix` modules.
+  platformFile =
+    platform:
+    targetFiles.${
+      if (platform.layer or platform.target) == "droid-home" then "home" else platform.target
+    };
+
   # Try the display the module name implies first. Other modules may still
   # require a display server (e.g. a display manager), so any display is
   # accepted.
@@ -44,6 +59,7 @@ rec {
   buildConfiguration =
     {
       kind,
+      system ? defaultSystems.${kind},
       display ? null,
       enable,
       module,
@@ -54,6 +70,7 @@ rec {
       droidVars = import droidVarsPath;
       commonArgs = {
         hostName = "module-check";
+        inherit system;
         # A null display leaves the choice to the module, which profiles need
         # because they set `core.host.display` themselves.
         customModulesPath =

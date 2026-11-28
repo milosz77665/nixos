@@ -1,12 +1,14 @@
 { lib, localLib, ... }:
 
 # Returns problems for leaf modules that fail to evaluate to a real derivation
-# on the project base for every target they provide an integration file for.
+# on the project base for every explicit platform case that provides an
+# integration file for the module.
 {
   basePath,
   roots,
   varsPath,
   droidVarsPath,
+  platforms,
 }:
 let
   moduleBase = import ./moduleBase.nix { inherit lib localLib; };
@@ -20,45 +22,50 @@ let
   # Nix-on-droid's activation package references fixed cross-compiled proot
   # paths, which are unavailable without the nix-on-droid cache. Force the
   # environment derivation and the config values the module's file defines
-  # instead.
+  # instead. The Home Manager tree embedded in nix-on-droid is evaluated
+  # through its activation package.
   forceDroidModule =
-    module: configuration:
-    let
-      targetFile = toString (module.path + "/${targetFiles.droid}");
-      definedPaths = builtins.filter (
-        path:
-        let
-          option = lib.attrByPath path null configuration.options;
-        in
-        option != null
-        && lib.any (definition: toString definition.file == targetFile) (
-          option.definitionsWithLocations or [ ]
-        )
-      ) (localLib.utils.getOptionPaths configuration.options);
+    platform: module: configuration:
+    if (platform.layer or platform.target) == "droid-home" then
+      configuration.config.home-manager.config.home.activationPackage.drvPath
+    else
+      let
+        targetFile = toString (module.path + "/${targetFiles.${platform.target}}");
+        definedPaths = builtins.filter (
+          path:
+          let
+            option = lib.attrByPath path null configuration.options;
+          in
+          option != null
+          && lib.any (definition: toString definition.file == targetFile) (
+            option.definitionsWithLocations or [ ]
+          )
+        ) (localLib.utils.getOptionPaths configuration.options);
 
-      definedValues = builtins.map (path: lib.attrByPath path null configuration.config) definedPaths;
-    in
-    builtins.deepSeq (sanitize definedValues) configuration.config.environment.path.drvPath;
+        definedValues = builtins.map (path: lib.attrByPath path null configuration.config) definedPaths;
+      in
+      builtins.deepSeq (sanitize definedValues) configuration.config.environment.path.drvPath;
 
   forceDerivation =
-    kind: module: configuration:
-    if kind == "home" then
+    platform: module: configuration:
+    if platform.target == "home" then
       builtins.seq configuration.activationPackage.drvPath true
-    else if kind == "system" then
+    else if platform.target == "system" then
       builtins.seq configuration.config.system.build.toplevel.drvPath true
     else
-      forceDroidModule module configuration;
+      forceDroidModule platform module configuration;
 
   failedAssertions =
     configuration: builtins.filter (assertion: !assertion.assertion) configuration.config.assertions;
 
   # Returns whether the display evaluated and, if so, its failed assertions.
   checkDisplay =
-    kind: module: display:
+    platform: module: display:
     let
       configuration = moduleBase.buildConfiguration {
+        kind = platform.target;
+        inherit (platform) system;
         inherit
-          kind
           display
           module
           varsPath
@@ -67,7 +74,7 @@ let
         enable = true;
       };
       result = builtins.tryEval (
-        builtins.seq (forceDerivation kind module configuration) (failedAssertions configuration)
+        builtins.seq (forceDerivation platform module configuration) (failedAssertions configuration)
       );
     in
     if result.success then
@@ -82,10 +89,10 @@ let
       };
 
   checkTarget =
-    kind: module:
+    platform: module:
     let
-      describe = "${module.name} (${kind})";
-      outcomes = builtins.map (checkDisplay kind module) (candidateDisplays module);
+      describe = "${module.name} (${platform.name})";
+      outcomes = builtins.map (checkDisplay platform module) (candidateDisplays module);
       succeeded = lib.any (outcome: outcome.evaluated && outcome.assertionFailures == [ ]) outcomes;
       failing = lib.findFirst (
         outcome: outcome.evaluated && outcome.assertionFailures != [ ]
@@ -100,13 +107,15 @@ let
     else
       [ "${describe}: failed to evaluate on the project base" ];
 
+  appliesTo =
+    platform: module:
+    (platform.modules == null || builtins.elem module.name platform.modules)
+    && builtins.pathExists (module.path + "/${moduleBase.platformFile platform}");
+
   checkModule =
     module:
     lib.concatMap (
-      kind:
-      lib.optionals (builtins.pathExists (module.path + "/${targetFiles.${kind}}")) (
-        checkTarget kind module
-      )
-    ) (builtins.attrNames targetFiles);
+      platform: lib.optionals (appliesTo platform module) (checkTarget platform module)
+    ) platforms;
 in
 lib.concatMap checkModule modules
