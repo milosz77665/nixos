@@ -1,5 +1,4 @@
 spawn-at-startup "sh" "-c" "exec swaybg -i \"$HOME/.cache/wal/wallpaper\""
-spawn-at-startup "swaync"
 spawn-at-startup "waybar"
 layout {
     gaps 16

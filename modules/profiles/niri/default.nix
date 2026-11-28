@@ -16,7 +16,6 @@ in
 
     programs = {
       desktop.sddm.enable = lib.mkDefault true;
-      notifications.dunst.enable = lib.mkDefault true;
       tools.flameshot.enable = lib.mkDefault true;
       wayland.fuzzel.enable = lib.mkDefault true;
       wayland.niri.enable = lib.mkDefault true;
