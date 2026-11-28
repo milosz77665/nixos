@@ -15,7 +15,6 @@
     media.ffmpeg.enable = true;
     shells.bash.enable = true;
     terminals.alacritty.enable = true;
-    terminals.ghostty.enable = true;
   };
 
   theme = {

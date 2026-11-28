@@ -14,9 +14,10 @@ let
   );
 in
 {
-  config = lib.mkIf (cfg.enable && pkgs.stdenv.isLinux) {
+  config = lib.mkIf cfg.enable {
     programs.ghostty = {
       enable = true;
+      package = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin null;
       settings = {
         theme = paletteName;
 
