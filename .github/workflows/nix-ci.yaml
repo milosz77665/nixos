@@ -65,7 +65,8 @@ jobs:
 
   home-macos:
     name: Home Manager (macOS)
-    runs-on: macos-latest
+    # macos-26 is an arm64 runner, matching the aarch64-darwin testMac target.
+    runs-on: macos-26
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -76,5 +77,5 @@ jobs:
       - name: Evaluate testMac
         run: nix eval --raw .#homeConfigurations.testMac.config.home.homeDirectory
 
-      - name: Dry build testMac
-        run: nix build .#homeConfigurations.testMac.activationPackage --dry-run
+      - name: Build testMac
+        run: nix build --no-link .#homeConfigurations.testMac.activationPackage
