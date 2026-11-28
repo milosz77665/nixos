@@ -109,8 +109,16 @@ in
 
     palettes = lib.mkOption {
       type = lib.types.attrsOf paletteType;
-      default = defaultPalettes;
+      default = { };
       description = "Curated color palettes (background, foreground, cursor and 16 ANSI colors) available for theme.palette.variant.";
     };
   };
+
+  # Per-field defaults keep the remaining built-in colors when a palette is
+  # only partially overridden.
+  # Field-level defaults keep the remaining colors when a palette is only
+  # partially overridden.
+  config.theme.palette.palettes = lib.mapAttrs (
+    _name: palette: lib.mapAttrs (_field: lib.mkOptionDefault) palette
+  ) defaultPalettes;
 }
