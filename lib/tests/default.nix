@@ -29,6 +29,7 @@ let
     // (import ./checks/checkModuleHasDefault.test.nix { inherit lib localLib; })
     // (import ./checks/checkOptionHasDescription.test.nix { inherit lib localLib; })
     // (import ./checks/checkOptionPathMatchesDirectory.test.nix { inherit lib localLib; })
+    // (import ./checks/checkModuleIsolation.test.nix { inherit lib localLib; })
     // (import ./importers/mkImporter.test.nix { inherit lib localLib; })
     // (import ./importers/mkModulesImporter.test.nix { inherit lib localLib; });
 

@@ -6,7 +6,7 @@
   vars,
 }:
 
-# Returns problems for leaf modules whose target files define project options
+# Returns problems for leaf modules whose files define project options
 # outside the module's own option subtree.
 { basePath, roots }:
 let
@@ -49,15 +49,17 @@ let
 
   isInside = prefix: path: lib.take (builtins.length prefix) path == prefix;
 
-  fileHasDefinition =
-    evaluated: file: optionPath:
+  moduleDefinitions =
+    evaluated: module: optionPath:
     let
       option = lib.attrByPath optionPath null evaluated.options;
     in
-    option != null
-    && lib.any (definition: toString definition.file == toString file) (
-      option.definitionsWithLocations or [ ]
-    );
+    if option == null then
+      [ ]
+    else
+      builtins.filter (definition: lib.hasPrefix "${toString module.path}/" (toString definition.file)) (
+        option.definitionsWithLocations or [ ]
+      );
 
   displayFor =
     module:
@@ -71,8 +73,7 @@ let
   checkFile =
     module: file:
     let
-      kind = lib.removeSuffix ".nix" file;
-      path = module.path + "/${file}";
+      kind = if file == null then "home" else lib.removeSuffix ".nix" file;
       evaluated = lib.evalModules {
         modules = [
           stubs.${kind}
@@ -81,9 +82,9 @@ let
         ++ moduleDefaults
         ++ [
           (lib.setAttrByPath (module.relative ++ [ "enable" ]) true)
-          path
           { core.host.display = displayFor module; }
-        ];
+        ]
+        ++ lib.optional (file != null) (module.path + "/${file}");
         specialArgs = {
           inherit
             pkgs
@@ -96,19 +97,26 @@ let
       };
 
       outsideOptionPaths = builtins.filter (
-        optionPath: !(isInside module.relative optionPath) && fileHasDefinition evaluated path optionPath
+        optionPath: !(isInside module.relative optionPath)
       ) declaredOptionPaths;
 
       describe =
-        optionPath:
-        "${module.name}: ${file} sets ${pathToString optionPath} outside ${pathToString module.relative}";
+        optionPath: definition:
+        let
+          source = lib.removePrefix "${toString module.path}/" (toString definition.file);
+        in
+        "${module.name}: ${source} sets ${pathToString optionPath} outside ${pathToString module.relative}";
     in
-    builtins.map describe outsideOptionPaths;
+    lib.concatMap (
+      optionPath: builtins.map (describe optionPath) (moduleDefinitions evaluated module optionPath)
+    ) outsideOptionPaths;
 
   checkModule =
     module:
-    lib.concatMap (checkFile module) (
-      lib.filter (file: builtins.pathExists (module.path + "/${file}")) targetFiles
-    );
+    let
+      files = lib.filter (file: builtins.pathExists (module.path + "/${file}")) targetFiles;
+    in
+    # Defaults-only modules still need an evaluation context.
+    lib.unique (lib.concatMap (checkFile module) (if files == [ ] then [ null ] else files));
 in
 lib.concatMap checkModule modules
