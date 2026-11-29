@@ -66,6 +66,19 @@ in
       "waybar/colors-waybar.css".source = config.lib.file.mkOutOfStoreSymlink colorsPath;
     };
 
-    home.activation.writeWaybarPaletteColors = lib.mkIf config.theme.palette.enable colors.activation;
+    home.activation = {
+      writeWaybarPaletteColors = lib.mkIf config.theme.palette.enable colors.activation;
+      writeWaybarFallbackColors = lib.mkIf (!config.theme.palette.enable) (
+        lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+          # Seed a fresh cache without replacing colors previously written by pywal.
+          if [[ ! -e ${lib.escapeShellArg colorsPath} ]]; then
+            ${localLib.utils.mkMutableFileActivation {
+              source = "${./dotfiles/colors-waybar.css}";
+              target = colorsPath;
+            }}
+          fi
+        ''
+      );
+    };
   };
 }
