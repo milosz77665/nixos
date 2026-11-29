@@ -789,6 +789,11 @@ already configures the `bak` extension.
 
 ## Maintenance and Updates
 
+Update application packages within the configured channels with `nix flake update`.
+Qtile and its Python extensions use the separate `nixpkgs-qtile` input, pinned to a
+specific revision so ordinary updates leave them unchanged. Update that revision in
+`flake.nix` only when intentionally upgrading Qtile.
+
 Read the repository in this order:
 
 1. `flake.nix` — inputs, outputs and helper calls,

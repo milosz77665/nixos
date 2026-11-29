@@ -11,6 +11,10 @@ let
     inherit system;
     config.allowUnfree = true;
   };
+  pkgsQtile = import inputs.nixpkgs-qtile {
+    inherit system;
+    config.allowUnfree = true;
+  };
 
   lib = inputs.nixpkgs.lib;
 
@@ -38,6 +42,7 @@ inputs.nixpkgs.lib.nixosSystem {
     inherit localLib;
     inherit hostName;
     inherit pkgsUnstable;
+    inherit pkgsQtile;
   };
 
   modules = [

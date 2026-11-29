@@ -2,6 +2,8 @@
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
+    # Keep Qtile and its Python extensions on the previously tested package set.
+    nixpkgs-qtile.url = "github:nixos/nixpkgs/0726a0ecb6d4e08f6adced58726b95db924cef57";
     home-manager = {
       url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -25,6 +27,7 @@
       self,
       nixpkgs,
       nixpkgs-unstable,
+      nixpkgs-qtile,
       home-manager,
       nix-on-droid,
     }@inputs:

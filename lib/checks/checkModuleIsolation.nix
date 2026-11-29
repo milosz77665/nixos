@@ -3,6 +3,7 @@
   localLib,
   pkgs,
   pkgsUnstable,
+  pkgsQtile,
   vars,
 }:
 
@@ -89,6 +90,7 @@ let
           inherit
             pkgs
             pkgsUnstable
+            pkgsQtile
             vars
             localLib
             ;

@@ -1,6 +1,6 @@
 {
   lib,
-  pkgsUnstable,
+  pkgsQtile,
   config,
   ...
 }:
@@ -9,13 +9,13 @@ let
 in
 {
   config = lib.mkIf cfg.enable {
-    programs.gdk-pixbuf.modulePackages = [ pkgsUnstable.librsvg ];
+    programs.gdk-pixbuf.modulePackages = [ pkgsQtile.librsvg ];
 
     services.xserver = {
       enable = true;
       windowManager.qtile = {
         enable = true;
-        package = pkgsUnstable.python3.pkgs.qtile;
+        package = pkgsQtile.python3.pkgs.qtile;
         extraPackages =
           python3Packages: with python3Packages; [
             qtile-extras

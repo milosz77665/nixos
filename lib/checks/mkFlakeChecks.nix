@@ -192,6 +192,7 @@ let
       {
         inherit lib localLib pkgs;
         pkgsUnstable = inputs.nixpkgs-unstable.legacyPackages.x86_64-linux;
+        pkgsQtile = inputs.nixpkgs-qtile.legacyPackages.x86_64-linux;
         vars = import ../../hosts/test/vars.nix;
       }
       {

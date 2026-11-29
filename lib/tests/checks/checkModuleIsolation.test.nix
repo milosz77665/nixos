@@ -7,6 +7,7 @@ let
         inherit lib localLib;
         pkgs = { };
         pkgsUnstable = { };
+        pkgsQtile = { };
         vars = { };
       }
       {
