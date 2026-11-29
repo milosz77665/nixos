@@ -6,6 +6,29 @@ on:
     branches: ["master"]
 
 jobs:
+  hosts:
+    name: Discover test hosts
+    runs-on: ubuntu-latest
+    outputs:
+      builds: ${{ steps.hosts.outputs.builds }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Nix
+        uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
+
+      - name: Discover hosts and check outputs
+        id: hosts
+        run: |
+          manifest="$(nix eval --json .#lib.testHosts)"
+          for output in nixosConfigurations homeConfigurations nixOnDroidConfigurations; do
+            expected="$(jq -c --arg output "$output" '.configurations[$output]' <<< "$manifest")"
+            actual="$(nix eval --json ".#$output" --apply builtins.attrNames)"
+            test "$actual" = "$expected"
+          done
+          echo "builds=$(jq -c '.builds' <<< "$manifest")" >> "$GITHUB_OUTPUT"
+
   checks:
     name: Eval, structure and format
     runs-on: ubuntu-latest
@@ -25,21 +48,13 @@ jobs:
       - name: Check formatting
         run: nix fmt -- --check
 
-      - name: Ensure only test hosts are present
-        # Keep these lists in sync with hosts/test/default.nix.
-        run: |
-          test "$(nix eval --json .#nixosConfigurations --apply builtins.attrNames)" = '["testWayland","testX11"]'
-          test "$(nix eval --json .#homeConfigurations --apply builtins.attrNames)" = '["testHome","testMac"]'
-          test "$(nix eval --json .#nixOnDroidConfigurations --apply builtins.attrNames)" = '["testDroid"]'
-
-  nixos:
-    name: NixOS ${{ matrix.host }}
-    runs-on: ubuntu-latest
+  build:
+    name: ${{ matrix.kind }} ${{ matrix.host }}
+    needs: hosts
+    runs-on: ${{ matrix.runner }}
     strategy:
       fail-fast: false
-      matrix:
-        # Keep this list in sync with hosts/test/default.nix.
-        host: [testWayland, testX11]
+      matrix: ${{ fromJSON(needs.hosts.outputs.builds) }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -48,34 +63,4 @@ jobs:
         uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
 
       - name: Build ${{ matrix.host }}
-        run: nix build --no-link .#nixosConfigurations.${{ matrix.host }}.config.system.build.toplevel
-
-  home-linux:
-    name: Home Manager (Ubuntu)
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Install Nix
-        uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
-
-      - name: Build testHome
-        run: nix build --no-link .#homeConfigurations.testHome.activationPackage
-
-  home-macos:
-    name: Home Manager (macOS)
-    # macos-26 is an arm64 runner, matching the aarch64-darwin testMac target.
-    runs-on: macos-26
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Install Nix
-        uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
-
-      - name: Evaluate testMac
-        run: nix eval --raw .#homeConfigurations.testMac.config.home.homeDirectory
-
-      - name: Build testMac
-        run: nix build --no-link .#homeConfigurations.testMac.activationPackage
+        run: nix build --no-link ".#${{ matrix.installable }}"

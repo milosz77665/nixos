@@ -3,11 +3,12 @@
   inputs,
   lib,
   localLib,
+  testConfigurations,
 }:
 let
   pkgs = inputs.nixpkgs.legacyPackages.x86_64-linux;
   roots = localLib.flake.moduleRoots.all;
-  nixosHomePackages = localLib.flake.nixosHomePackages self;
+  nixosHomePackages = localLib.flake.nixosHomePackages testConfigurations;
 
   # Explicit platform cases for the module checks. The fixture module sets
   # decide which modules are expected to work on Darwin and in the Droid
@@ -121,23 +122,19 @@ let
     # System packages legitimately contain same-name packages (fuse/fuse3)
     # and split outputs (glibc tools), so only Home Manager packages are
     # comparable by name.
-    hosts = {
-      testWayland = {
-        home = nixosHomePackages "testWayland";
-      };
-      testX11 = {
-        home = nixosHomePackages "testX11";
-      };
-      testHome = {
-        home = self.homeConfigurations.testHome.config.home.packages;
-      };
-      testMac = {
-        home = self.homeConfigurations.testMac.config.home.packages;
-      };
-      testDroid = {
-        home = self.nixOnDroidConfigurations.testDroid.config.home-manager.config.home.packages;
-      };
-    };
+    hosts =
+      lib.mapAttrs' (
+        name: _: lib.nameValuePair "nixos/${name}" { home = nixosHomePackages name; }
+      ) testConfigurations.nixosConfigurations
+      // lib.mapAttrs' (
+        name: configuration: lib.nameValuePair "home/${name}" { home = configuration.config.home.packages; }
+      ) testConfigurations.homeConfigurations
+      // lib.mapAttrs' (
+        name: configuration:
+        lib.nameValuePair "droid/${name}" {
+          home = configuration.config.home-manager.config.home.packages;
+        }
+      ) testConfigurations.nixOnDroidConfigurations;
   };
 
   varsFiles = [

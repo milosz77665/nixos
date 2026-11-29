@@ -39,7 +39,13 @@
       homeConfigurations = production.homeConfigurations // test.homeConfigurations;
       nixOnDroidConfigurations = production.nixOnDroidConfigurations // test.nixOnDroidConfigurations;
 
+      lib.testHosts = localLib.flake.mkTestHostManifest {
+        inherit lib;
+        configurations = test;
+      };
+
       checks = localLib.checks.mkFlakeChecks {
+        testConfigurations = test;
         inherit
           self
           inputs
