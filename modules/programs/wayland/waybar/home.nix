@@ -69,7 +69,7 @@ in
     home.activation = {
       writeWaybarPaletteColors = lib.mkIf config.theme.palette.enable colors.activation;
       writeWaybarFallbackColors = lib.mkIf (!config.theme.palette.enable) (
-        lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+        lib.hm.dag.entryBetween [ "linkGeneration" ] [ "writeBoundary" ] ''
           # Seed a fresh cache without replacing colors previously written by pywal.
           if [[ ! -e ${lib.escapeShellArg colorsPath} ]]; then
             ${localLib.utils.mkMutableFileActivation {

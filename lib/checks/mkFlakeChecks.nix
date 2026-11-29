@@ -29,6 +29,16 @@ let
       ) moduleDirectories
     );
 
+  enabledModuleNamesForSystem =
+    system: getConfig: configurations:
+    lib.unique (
+      lib.concatMap (configuration: enabledModuleNames (getConfig configuration)) (
+        builtins.filter (configuration: configuration.pkgs.stdenv.hostPlatform.system == system) (
+          builtins.attrValues configurations
+        )
+      )
+    );
+
   modulePlatforms = [
     {
       name = "home/x86_64-linux";
@@ -53,7 +63,9 @@ let
       name = "home/aarch64-darwin";
       target = "home";
       system = "aarch64-darwin";
-      modules = enabledModuleNames self.homeConfigurations.testMac.config;
+      modules = enabledModuleNamesForSystem "aarch64-darwin" (
+        configuration: configuration.config
+      ) testConfigurations.homeConfigurations;
     }
     {
       name = "droid-home/aarch64-linux";
@@ -63,7 +75,9 @@ let
       # The palette module intentionally does not write colors.json in the
       # nix-on-droid Home Manager tree; nix-on-droid does not consume it.
       modules = builtins.filter (name: name != "theme-palette") (
-        enabledModuleNames self.nixOnDroidConfigurations.testDroid.config.home-manager.config
+        enabledModuleNamesForSystem "aarch64-linux" (
+          configuration: configuration.config.home-manager.config
+        ) testConfigurations.nixOnDroidConfigurations
       );
     }
   ];

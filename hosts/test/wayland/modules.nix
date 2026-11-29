@@ -55,7 +55,6 @@
     network.qbittorrent.enable = true;
     notes.gnome-text-editor.enable = true;
     notes.obsidian.enable = true;
-    notifications.dunst.enable = true;
     office.evince.enable = true;
     office.libreoffice.enable = true;
     office.okular.enable = true;

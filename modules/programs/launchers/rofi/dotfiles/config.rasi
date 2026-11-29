@@ -1,5 +1,5 @@
 configuration {
-    font: "JetBrainsMono Nerd Font 12";
+    font: "monospace 12";
 
     modi: "drun";
     show-icons: true;

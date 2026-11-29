@@ -9,7 +9,10 @@ let
 in
 {
   config = lib.mkIf cfg.enable {
-    fonts.fontconfig.enable = true;
+    fonts.fontconfig = {
+      enable = true;
+      defaultFonts.monospace = [ cfg.monospace.name ];
+    };
 
     home.packages = with pkgs; [
       cfg.monospace.package

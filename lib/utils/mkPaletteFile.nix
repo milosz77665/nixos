@@ -19,9 +19,14 @@ let
 
   file = pkgs.writeText name (lib.foldl' render template (builtins.attrNames replacements));
 
-  activation = (import ./mkMutableFileActivation.nix { inherit lib; }) {
-    source = file;
-    target = target;
+  activation = {
+    # Prepare mutable colors before files are linked and services are started.
+    after = [ "writeBoundary" ];
+    before = [ "linkGeneration" ];
+    data = (import ./mkMutableFileActivation.nix { inherit lib; }) {
+      source = file;
+      inherit target;
+    };
   };
 in
 {

@@ -25,11 +25,14 @@ let
     // (import ./utils/getUnknownVarsKeys.test.nix { inherit lib localLib; })
     // (import ./utils/getDuplicatePackages.test.nix { inherit lib localLib; })
     // (import ./utils/mkDotfilesSource.test.nix { inherit lib localLib; })
+    // (import ./utils/mkPaletteFile.test.nix { inherit lib localLib; })
     // (import ./flake/mkTestHostManifest.test.nix { inherit lib localLib; })
     // (import ./checks/checkModuleHasDefault.test.nix { inherit lib localLib; })
     // (import ./checks/checkOptionHasDescription.test.nix { inherit lib localLib; })
     // (import ./checks/checkOptionPathMatchesDirectory.test.nix { inherit lib localLib; })
     // (import ./checks/checkModuleIsolation.test.nix { inherit lib localLib; })
+    // (import ./checks/mkFlakeChecks.test.nix { inherit lib localLib; })
+    // (import ./modules/fonts.test.nix { inherit lib localLib; })
     // (import ./importers/mkImporter.test.nix { inherit lib localLib; })
     // (import ./importers/mkModulesImporter.test.nix { inherit lib localLib; });
 
