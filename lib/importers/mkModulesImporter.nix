@@ -1,30 +1,23 @@
 { target, basePath }:
-{ lib, localLib, ... }@args:
+{ lib, localLib, ... }:
 let
-  # Two-level importer: collects files from `basePath` itself and from each
-  # subdirectory (e.g. `programs/<category>/<program>`). Compare `mkImporter`,
-  # which only reads the flat level.
-  shallowPaths =
-    (localLib.importers.mkImporter {
-      targets = [
-        "default"
-        target
-      ];
-      inherit basePath;
-    } args).imports;
+  modules = localLib.utils.getModuleDirectories { inherit basePath; };
 
-  subDirectories = localLib.utils.getDirectories { path = basePath; };
-  deepPaths = lib.concatMap (
-    subDirectory:
-    (localLib.importers.mkImporter {
-      targets = [
+  moduleImports =
+    module:
+    lib.concatMap
+      (
+        name:
+        let
+          path = module.path + "/${name}.nix";
+        in
+        lib.optional (builtins.pathExists path) path
+      )
+      [
         "default"
         target
       ];
-      basePath = basePath + "/${subDirectory}";
-    } args).imports
-  ) subDirectories;
 in
 {
-  imports = shallowPaths ++ deepPaths;
+  imports = lib.concatMap moduleImports modules;
 }
