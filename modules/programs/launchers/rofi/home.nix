@@ -50,6 +50,8 @@ in
     ];
 
     programs.rofi.enable = true;
+    # The dotfiles own config.rasi, including live directory links.
+    home.file.${config.programs.rofi.configPath}.enable = false;
     xdg.configFile."rofi".source = localLib.utils.mkDotfilesSource {
       inherit config vars;
       source = ./dotfiles;
