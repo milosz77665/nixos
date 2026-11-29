@@ -22,6 +22,7 @@ in
     ];
 
     home.packages = with pkgs; [
+      acpi
       alsa-utils
       brightnessctl
       iproute2
