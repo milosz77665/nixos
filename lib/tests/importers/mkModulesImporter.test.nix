@@ -3,6 +3,9 @@ let
   basePrograms = ../fixtures/mkModulesImporter/programs;
   baseGrouped = ../fixtures/mkModulesImporter/grouped-programs;
   baseEmpty = ../fixtures/getDirectories/empty-folder;
+  baseDeep = ../fixtures/mkModulesImporter/deep-programs;
+  baseNestedModule = ../fixtures/getModuleDirectories/nested-module;
+  baseDotfiles = ../fixtures/getModuleDirectories/with-dotfiles;
 in
 {
   "test importers.mkModulesImporter: should discover and resolve direct module subdirectories for a specified target" =
@@ -73,6 +76,36 @@ in
     expected = {
       imports = [ ];
     };
+  };
+
+  "test importers.mkModulesImporter: should discover modules deeper than two levels" = {
+    expr =
+      (localLib.importers.mkModulesImporter {
+        target = "home";
+        basePath = baseDeep;
+      } { inherit lib localLib; }).imports;
+    expected = [
+      (baseDeep + "/category/group/editor/default.nix")
+      (baseDeep + "/category/group/editor/home.nix")
+    ];
+  };
+
+  "test importers.mkModulesImporter: should stop at a module instead of importing nested modules" = {
+    expr =
+      (localLib.importers.mkModulesImporter {
+        target = "home";
+        basePath = baseNestedModule;
+      } { inherit lib localLib; }).imports;
+    expected = [ (baseNestedModule + "/parent/default.nix") ];
+  };
+
+  "test importers.mkModulesImporter: should not import modules from dotfiles" = {
+    expr =
+      (localLib.importers.mkModulesImporter {
+        target = "home";
+        basePath = baseDotfiles;
+      } { inherit lib localLib; }).imports;
+    expected = [ (baseDotfiles + "/widget/default.nix") ];
   };
 
   "test importers.mkModulesImporter: should return empty imports array for a nonexistent basePath" = {
