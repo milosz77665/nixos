@@ -675,11 +675,12 @@ nix build --no-link "path:$PWD#nixosConfigurations.$host.config.system.build.top
 nix build --no-link "path:$PWD#homeConfigurations.$host.activationPackage"
 ```
 
-For a full Droid build, run inside nix-on-droid. Review `nixConfig` in `flake.nix`
-before accepting its cache settings:
+For a full Droid build, run inside nix-on-droid. Its default Nix configuration
+already includes the Nix-on-Droid cache and public key; these settings are not
+declared globally by this flake, so other targets do not need to accept them:
 
 ```bash
-nix build --impure --accept-flake-config --no-link \
+nix build --impure --no-link \
   "path:$PWD#nixOnDroidConfigurations.$host.activationPackage"
 ```
 
@@ -770,10 +771,11 @@ linked static files are live.
 ### Droid cannot resolve its activation package
 
 Run on the intended Droid target and check access to the nix-on-droid cache. Direct
-Nix commands need `--impure` for the full activation package. If Nix ignores flake
-cache settings, review `nixConfig` and accept them with `--accept-flake-config` when
-appropriate. Successful partial evaluation does not establish that the required
-`proot-static` path is available.
+Nix commands need `--impure` for the full activation package. The default Droid
+configuration includes `https://nix-on-droid.cachix.org` in `nix.substituters` and
+its signing key in `nix.trustedPublicKeys`; verify those settings on the Droid
+installation if downloads fail. Successful partial evaluation does not establish
+that the required `proot-static` path is available.
 
 ### Home Manager reports an existing file
 
