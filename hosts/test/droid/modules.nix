@@ -1,6 +1,8 @@
 {
   core.host.display = "none";
   programs = {
+    ai.llama-cpp.enable = true;
+    ai.ollama.enable = true;
     cli-tools.atuin.enable = true;
     cli-tools.lazygit.enable = true;
     cli-tools.starship.enable = true;

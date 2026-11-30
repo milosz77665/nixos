@@ -2,6 +2,8 @@
   core.host.display = "x11";
   desktop.xdg.enable = true;
   programs = {
+    ai.llama-cpp.enable = true;
+    ai.ollama.enable = true;
     audio.pavucontrol.enable = true;
     battery.acpi.enable = true;
     browsers.brave.enable = true;
@@ -14,9 +16,11 @@
     cli-tools.yazi.enable = true;
     cli-tools.zellij.enable = true;
     communicators.discord.enable = true;
+    dev.dbeaver.enable = true;
     dev.direnv.enable = true;
     dev.drawio.enable = true;
     dev.git.enable = true;
+    dev.hunk.enable = true;
     dev.neovim.enable = true;
     dev.postman.enable = true;
     dev.vscode.enable = true;
@@ -37,6 +41,7 @@
     media.mpv.enable = true;
     music.spotify.enable = true;
     network.network-manager.enable = true;
+    network.openvpn.enable = true;
     network.qbittorrent.enable = true;
     notes.gnome-text-editor.enable = true;
     notes.obsidian.enable = true;
