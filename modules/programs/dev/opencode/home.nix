@@ -1,6 +1,6 @@
 {
   lib,
-  pkgsUnstable,
+  pkgs,
   config,
   ...
 }:
@@ -11,7 +11,7 @@ in
   config = lib.mkIf cfg.enable {
     programs.opencode = {
       enable = true;
-      package = pkgsUnstable.opencode;
+      package = pkgs.callPackage ./package.nix { };
     };
   };
 }

@@ -31,6 +31,7 @@
     dev.vscode.enable = true;
     dev.go.enable = true;
     dev.nodejs.enable = true;
+    dev.opencode.enable = true;
     dev.docker.enable = true;
     dev.virtualbox.enable = true;
     dev.wireshark.enable = true;

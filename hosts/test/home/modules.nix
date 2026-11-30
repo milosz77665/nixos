@@ -22,6 +22,7 @@
     dev.vscode.enable = true;
     dev.go.enable = true;
     dev.nodejs.enable = true;
+    dev.opencode.enable = true;
     disk.baobab.enable = true;
     disk.gnome-disk-utility.enable = true;
     file-managers.nautilus.enable = true;
