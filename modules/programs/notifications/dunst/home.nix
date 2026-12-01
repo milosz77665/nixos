@@ -36,7 +36,7 @@ in
           offset = "(10,50)";
           origin = "top-right";
           transparency = 10;
-          font = "${config.theme.fonts.monospace.name} 10";
+          font = "${config.theme.font.monospace.name} 10";
         };
       };
     };

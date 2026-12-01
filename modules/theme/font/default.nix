@@ -4,8 +4,8 @@
   ...
 }:
 {
-  options.theme.fonts = {
-    enable = lib.mkEnableOption "Fonts (configurable monospace font, Nerd Fonts and Noto packages with fontconfig)";
+  options.theme.font = {
+    enable = lib.mkEnableOption "Font (configurable monospace font, Nerd Fonts and Noto packages with fontconfig)";
 
     monospace = {
       name = lib.mkOption {
@@ -17,7 +17,7 @@
       package = lib.mkOption {
         type = lib.types.package;
         default = pkgs.nerd-fonts.jetbrains-mono;
-        description = "Package providing the monospace font. Installed when theme.fonts is enabled.";
+        description = "Package providing the monospace font. Installed when theme.font is enabled.";
       };
 
       file = lib.mkOption {

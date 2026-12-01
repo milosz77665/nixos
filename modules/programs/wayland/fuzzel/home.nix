@@ -45,7 +45,7 @@ in
       enable = true;
       settings = {
         main = {
-          font = "${config.theme.fonts.monospace.name}:size=13";
+          font = "${config.theme.font.monospace.name}:size=13";
           terminal = "${pkgs.ghostty}/bin/ghostty -e";
           prompt = "❯  ";
           icon-theme = config.theme.icons.name;

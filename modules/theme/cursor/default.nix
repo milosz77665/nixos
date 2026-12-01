@@ -4,7 +4,7 @@
   ...
 }:
 {
-  options.theme.cursors = {
+  options.theme.cursor = {
     enable = lib.mkEnableOption "Cursor theme (Bibata cursors with X11 and GTK integration)";
 
     name = lib.mkOption {

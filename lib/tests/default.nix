@@ -32,7 +32,7 @@ let
     // (import ./checks/checkOptionPathMatchesDirectory.test.nix { inherit lib localLib; })
     // (import ./checks/checkModuleIsolation.test.nix { inherit lib localLib; })
     // (import ./checks/mkFlakeChecks.test.nix { inherit lib localLib; })
-    // (import ./modules/fonts.test.nix { inherit lib localLib; })
+    // (import ./modules/font.test.nix { inherit lib localLib; })
     // (import ./importers/mkImporter.test.nix { inherit lib localLib; })
     // (import ./importers/mkModulesImporter.test.nix { inherit lib localLib; });
 

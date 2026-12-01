@@ -19,8 +19,8 @@
   };
 
   theme = {
-    cursors.enable = true;
-    fonts.enable = true;
+    cursor.enable = true;
+    font.enable = true;
     gtk.enable = true;
     icons.enable = true;
     palette = {

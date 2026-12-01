@@ -1,3 +1,4 @@
+{ pkgs, ... }:
 {
   profiles.dev.enable = true;
 
@@ -10,6 +11,11 @@
   };
 
   theme = {
+    font = {
+      monospace.name = "Office Code Pro";
+      monospace.package = pkgs.office-code-pro;
+      monospace.file = "${pkgs.office-code-pro}/share/fonts/opentype/OfficeCodePro-Regular.otf";
+    };
     nix-on-droid-theme.enable = true;
   };
 }

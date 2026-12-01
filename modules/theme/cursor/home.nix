@@ -5,7 +5,7 @@
   ...
 }:
 let
-  cfg = config.theme.cursors;
+  cfg = config.theme.cursor;
 in
 {
   config = lib.mkIf (cfg.enable && pkgs.stdenv.isLinux) {

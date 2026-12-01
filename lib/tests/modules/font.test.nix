@@ -22,8 +22,8 @@ let
     (lib.evalModules {
       specialArgs = { inherit pkgs; };
       modules = [
-        ../../../modules/theme/fonts/default.nix
-        ../../../modules/theme/fonts/home.nix
+        ../../../modules/theme/font/default.nix
+        ../../../modules/theme/font/home.nix
         {
           options = {
             fonts.fontconfig = lib.mkOption {
@@ -35,13 +35,13 @@ let
               default = [ ];
             };
           };
-          config.theme.fonts = settings;
+          config.theme.font = settings;
         }
       ];
     }).config;
 in
 {
-  "test modules.fonts: sets the configured family as the default monospace font" = {
+  "test modules.font: sets the configured family as the default monospace font" = {
     expr =
       (evaluate {
         enable = true;
@@ -53,7 +53,7 @@ in
     };
   };
 
-  "test modules.fonts: leaves fontconfig and packages untouched when disabled" = {
+  "test modules.font: leaves fontconfig and packages untouched when disabled" = {
     expr =
       let
         config = evaluate { enable = false; };

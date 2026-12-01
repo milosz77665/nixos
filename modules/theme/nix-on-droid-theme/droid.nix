@@ -10,7 +10,7 @@ in
 {
   config = lib.mkIf cfg.enable {
     terminal = {
-      font = config.theme.fonts.monospace.file;
+      font = config.theme.font.monospace.file;
 
       colors = {
         inherit (palette) background foreground cursor;

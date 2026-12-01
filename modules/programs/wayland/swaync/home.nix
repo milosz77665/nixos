@@ -19,7 +19,7 @@ let
     @define-color success {color2};
 
     * {
-        font-family: "${config.theme.fonts.monospace.name}";
+        font-family: "${config.theme.font.monospace.name}";
         font-size: 11px;
     }
 

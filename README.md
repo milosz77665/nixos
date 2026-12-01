@@ -103,8 +103,8 @@ For a Linux desktop, this alternative example adds a session and appearance modu
   programs.terminals.ghostty.enable = true;
 
   theme = {
-    palette.variant = "espresso"; # palette and fonts are on by default
-    cursors.enable = true;
+    palette.variant = "espresso"; # palette and font are on by default
+    cursor.enable = true;
     gtk.enable = true;
     wallpapers.enable = true;
   };
@@ -354,7 +354,7 @@ imported explicitly by every builder.
 | `programs`  | user-facing apps and tools (editors, terminals, browsers, media)      | NixOS, Home Manager, nix-on-droid |
 | `hardware`  | system services and drivers (PipeWire, TLP, Bluetooth, NetworkManager) | NixOS only                        |
 | `desktop`   | desktop-wide defaults and integrations                                | NixOS, Home Manager, nix-on-droid |
-| `theme`     | visual appearance (palette, fonts, icons, cursors, GTK, wallpapers)   | NixOS, Home Manager, nix-on-droid |
+| `theme`     | visual appearance (palette, font, icons, cursor, GTK, wallpapers)     | NixOS, Home Manager, nix-on-droid |
 | `profiles`  | bundles that enable several program modules at once                   | NixOS, Home Manager, nix-on-droid |
 | `core`      | shared defaults and cross-cutting options imported by every host      | NixOS, Home Manager, nix-on-droid |
 
@@ -491,14 +491,14 @@ exists on the target machine. Generated Nix configuration still requires a rebui
 
 The `theme/` root holds visual settings. Modules are selected individually and share
 palette, font and icon options. The theme base (`modules/core/theme.nix`) enables
-`theme.palette` and `theme.fonts` by default, and `theme.icons` on Linux:
+`theme.palette` and `theme.font` by default, and `theme.icons` on Linux:
 
 | Module                    | Provides                                                       |
 | ------------------------- | -------------------------------------------------------------- |
 | `theme.palette`           | curated 16-color palette (3 built-in variants)                 |
-| `theme.fonts`             | monospace font (Nerd Fonts and Noto) via fontconfig            |
+| `theme.font`              | monospace font (Nerd Fonts and Noto) via fontconfig            |
 | `theme.icons`             | Papirus icon theme                                             |
-| `theme.cursors`           | Bibata cursor theme                                            |
+| `theme.cursor`            | Bibata cursor theme                                            |
 | `theme.gtk`               | Dracula GTK theme, wired to palette, icons and font            |
 | `theme.wallpapers`        | wallpaper collection and the active wallpaper                  |
 | `theme.pywal`             | runtime wallpaper-to-colors override of the palette            |
@@ -516,12 +516,12 @@ theme = {
     # Override a single color of the built-in variant:
     palettes.espresso.color4 = "#22a2c9";
   };
-  fonts.enable = true; # JetBrainsMono Nerd Font by default
+  font.enable = true; # JetBrainsMono Nerd Font by default
   icons = {
     enable = true;
     name = "Papirus"; # default: Papirus-Dark
   };
-  cursors = {
+  cursor = {
     enable = true;
     size = 28; # default: 24
   };
@@ -538,19 +538,19 @@ partial override keeps the remaining built-in colors. Adding a completely new va
 means editing `modules/theme/palette/default.nix` (the `variant` enum is fixed). The theme
 base supplies the palette default; profiles do not set it.
 
-To switch the monospace font, change `theme.fonts.monospace.name`, `.package` and `.file`
+To switch the monospace font, change `theme.font.monospace.name`, `.package` and `.file`
 together — they must stay consistent (the `file` field is used by consumers such as the
 droid terminal).
 
 Rofi, Waybar and Qtile's shared font setting use the generic `monospace` family.
-When enabled, `theme.fonts` maps it to the selected font through Fontconfig. Without
+When enabled, `theme.font` maps it to the selected font through Fontconfig. Without
 this module, those dotfiles use the system's default monospace font.
 
 `theme.pywal` can be enabled together with `theme.palette`. Nix writes palette
 colors as regular files under `~/.cache/wal`, and a later `wal` run overwrites them
 with wallpaper-derived colors. The next rebuild copies the palette back, so the last
 writer wins. Waybar, Rofi, Fuzzel, dunst, Swaylock and GTK read these shared files;
-Fuzzel uses the configured font and icon theme. Enabling `theme.fonts` and
+Fuzzel uses the configured font and icon theme. Enabling `theme.font` and
 `theme.icons` installs the corresponding assets; they may also be provided
 externally. On nix-on-droid the palette skips `colors.json` because the droid theme
 reads palette values directly.

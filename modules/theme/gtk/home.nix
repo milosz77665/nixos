@@ -54,9 +54,9 @@ in
       };
 
       font = {
-        name = config.theme.fonts.monospace.name;
+        name = config.theme.font.monospace.name;
         size = 11;
-        package = config.theme.fonts.monospace.package;
+        package = config.theme.font.monospace.package;
       };
 
       gtk3.extraCss = colorsImport;

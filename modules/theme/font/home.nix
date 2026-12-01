@@ -5,7 +5,7 @@
   ...
 }:
 let
-  cfg = config.theme.fonts;
+  cfg = config.theme.font;
 in
 {
   config = lib.mkIf cfg.enable {

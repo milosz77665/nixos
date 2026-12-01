@@ -24,6 +24,6 @@
   };
 
   theme = {
-    fonts.enable = true;
+    font.enable = true;
   };
 }
