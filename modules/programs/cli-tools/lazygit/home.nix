@@ -1,5 +1,6 @@
 {
   lib,
+  pkgs,
   config,
   ...
 }:
@@ -12,6 +13,29 @@ in
       enable = true;
       enableBashIntegration = true;
       shellWrapperName = "lg";
+
+      settings = {
+        os.editPreset = lib.mkIf config.programs.dev.neovim.enable "nvim";
+
+        gui = {
+          nerdFontsVersion = "3";
+          showNumstatInFilesView = true;
+          showRandomTip = false;
+        };
+
+        update.method = "never";
+
+        git.diffRenderers = [
+          {
+            name = "delta";
+            command = "${lib.getExe pkgs.delta} --{{colorScheme}} --paging=never";
+          }
+          {
+            name = "git";
+            type = "rawGit";
+          }
+        ];
+      };
     };
   };
 }
