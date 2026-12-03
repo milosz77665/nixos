@@ -8,6 +8,7 @@
 }:
 let
   cfg = config.programs.wayland.niri;
+  cursor = config.theme.cursor;
 in
 {
   # nix-on-droid has no Wayland session, so there is nothing useful to install.
@@ -29,10 +30,28 @@ in
       playerctl
     ];
 
-    xdg.configFile."niri".source = localLib.utils.mkDotfilesSource {
-      inherit config vars;
-      source = ./dotfiles;
-      mode = cfg.dotfiles.mode;
-    };
+    xdg.configFile."niri".source = pkgs.linkFarm "niri-dotfiles" [
+      {
+        name = "base.kdl";
+        path = localLib.utils.mkDotfilesSource {
+          inherit config vars;
+          source = ./dotfiles/config.kdl;
+          mode = cfg.dotfiles.mode;
+        };
+      }
+      {
+        name = "config.kdl";
+        # Niri reads cursor settings from KDL rather than the session environment.
+        path = pkgs.writeText "niri-config.kdl" ''
+          include "base.kdl"
+          ${lib.optionalString cursor.enable ''
+            cursor {
+                xcursor-theme ${builtins.toJSON cursor.name}
+                xcursor-size ${toString cursor.size}
+            }
+          ''}
+        '';
+      }
+    ];
   };
 }
